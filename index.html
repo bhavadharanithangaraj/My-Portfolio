@@ -95,18 +95,42 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
 
 /* skills */
 .sk-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.sk-cat{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px}
-.sk-cat h3{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:500}
+.sk-cat{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;overflow:hidden;isolation:isolate}
+.sk-cat::before{content:"";position:absolute;inset:-1px;border-radius:14px;padding:1px;z-index:-1;
+  background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--green),var(--cyan),transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.sk-cat:hover::before{opacity:1;animation:spin 3s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.sk-cat::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:.3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(63,185,80,.10),transparent 45%)}
+.sk-cat:hover::after{opacity:1}
+.sk-cat h3{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sk-cat h3 b{color:var(--green);font-weight:500}
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.sk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);transition:.2s;text-align:center;position:relative}
-.sk:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(63,185,80,.6)}
-.sk img,.sk .ico{width:38px;height:38px;object-fit:contain}
+.wk{font-style:normal;font-size:10.5px;color:var(--orange);border:1px solid rgba(255,166,87,.4);border-radius:999px;padding:1px 8px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;perspective:700px}
+.sk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg2);text-align:center;position:relative;overflow:hidden;cursor:default;
+  transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s;
+  opacity:0;translate:0 14px;scale:.92}
+.sk-cat.on .sk{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{to{opacity:1;translate:0 0;scale:1}}
+.sk::before{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at 50% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);opacity:0;transition:.3s}
+.sk::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg)}
+.sk:hover{border-color:var(--c);box-shadow:0 12px 30px -14px var(--c),inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.sk:hover::before{opacity:1}
+.sk:hover::after{left:140%;transition:left .7s ease}
+.sk img,.sk .ico{width:38px;height:38px;object-fit:contain;position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),filter .35s;transform:translateZ(20px)}
+.sk:hover img,.sk:hover .ico{transform:translateZ(30px) scale(1.18) rotate(-4deg);filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--c) 70%,transparent))}
+.sk:hover img[src*="react.svg"]{animation:react-spin 2.4s linear infinite}
+@keyframes react-spin{to{transform:translateZ(30px) scale(1.18) rotate(360deg)}}
 .sk .ico{display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:9px;background:rgba(210,168,255,.1)}
 .sk img.inv{filter:brightness(0) invert(1)}
-.sk span{font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.25}
-.sk small{font-family:var(--mono);font-size:10px;color:var(--orange);margin-top:-4px}
+.sk:hover img.inv{filter:brightness(0) invert(1) drop-shadow(0 6px 14px rgba(255,255,255,.35))}
+.sk span{font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.25;position:relative;transform:translateZ(14px)}
+.sk small{font-family:var(--mono);font-size:10px;color:var(--orange);margin-top:-4px;position:relative}
 @media(max-width:900px){.sk-wrap{grid-template-columns:1fr}.sk-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
+@media(prefers-reduced-motion:reduce){.sk{opacity:1;translate:none;scale:1}.sk-cat.on .sk{animation:none}}
 
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -242,10 +266,10 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
   <div class="cmd"><b>$</b> cat package.json | jq .skills</div>
   <h2>Skills &amp; tools</h2>
   <div class="sk-wrap">
-    <div class="sk-cat reveal"><h3><b>"frontend"</b>: // Frontend</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk"><img src="assets/icons/vitejs.svg" alt="Vite" loading="lazy"><span>Vite</span></div><div class="sk"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"backend"</b>: // Backend &amp; Data</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/nodejs.svg" alt="Node.js" loading="lazy"><span>Node.js</span></div><div class="sk"><img src="assets/icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div><div class="sk"><img src="assets/icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div><div class="sk"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div><div class="sk"><img src="assets/icons/microsoftsqlserver.svg" alt="SQL Server" loading="lazy"><span>SQL Server</span></div><div class="sk"><img src="assets/icons/oracle.svg" alt="Oracle" loading="lazy"><span>Oracle</span></div><div class="sk"><img src="assets/icons/firebase.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div><div class="sk"><img src="assets/icons/salesforce.svg" alt="Salesforce LWC" loading="lazy"><span>Salesforce LWC</span></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"quality"</b>: // Testing &amp; DevOps</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/jest.svg" alt="Jest" loading="lazy"><span>Jest</span></div><div class="sk"><img src="assets/icons/vitest.svg" alt="Vitest" loading="lazy"><span>Vitest</span></div><div class="sk"><div class="ico">🐙</div><span>React Testing Library</span></div><div class="sk"><img src="assets/icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div><div class="sk"><img src="assets/icons/githubactions.svg" alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div><div class="sk"><img src="assets/icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div><div class="sk"><img src="assets/icons/github.svg" alt="GitHub" loading="lazy" class="inv"><span>GitHub</span></div><div class="sk"><img src="assets/icons/amazonwebservices.svg" alt="AWS" loading="lazy" class="inv"><span>AWS</span><small>exposure</small></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"frontend"</b>: // Frontend</h3><div class="sk-grid"><div class="sk" style="--c:#61dafb"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk" style="--c:#3178c6"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk" style="--c:#f7df1e"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk" style="--c:#e34f26"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk" style="--c:#1572b6"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk" style="--c:#764abc"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk" style="--c:#a5764a"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk" style="--c:#007fff"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk" style="--c:#3880ff"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk" style="--c:#bd34fe"><img src="assets/icons/vitejs.svg" alt="Vite" loading="lazy"><span>Vite</span></div><div class="sk" style="--c:#dd0031"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"backend"</b>: // Backend &amp; Data <em class="wk">working knowledge</em></h3><div class="sk-grid"><div class="sk" style="--c:#5fa04e"><img src="assets/icons/nodejs.svg" alt="Node.js" loading="lazy"><span>Node.js</span><small>REST APIs</small></div><div class="sk" style="--c:#ffd43b"><img src="assets/icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div><div class="sk" style="--c:#009688"><img src="assets/icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div><div class="sk" style="--c:#4169e1"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div><div class="sk" style="--c:#cc2927"><img src="assets/icons/microsoftsqlserver.svg" alt="SQL Server" loading="lazy"><span>SQL Server</span></div><div class="sk" style="--c:#ffca28"><img src="assets/icons/firebase.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div><div class="sk" style="--c:#00a1e0"><img src="assets/icons/salesforce.svg" alt="Salesforce LWC" loading="lazy"><span>Salesforce LWC</span></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"quality"</b>: // Testing &amp; DevOps</h3><div class="sk-grid"><div class="sk" style="--c:#c21325"><img src="assets/icons/jest.svg" alt="Jest" loading="lazy"><span>Jest</span></div><div class="sk" style="--c:#6e9f18"><img src="assets/icons/vitest.svg" alt="Vitest" loading="lazy"><span>Vitest</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🐙</div><span>React Testing Library</span></div><div class="sk" style="--c:#2496ed"><img src="assets/icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div><div class="sk" style="--c:#2088ff"><img src="assets/icons/githubactions.svg" alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div><div class="sk" style="--c:#f05032"><img src="assets/icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div><div class="sk" style="--c:#e6edf3"><img src="assets/icons/github.svg" alt="GitHub" loading="lazy" class="inv"><span>GitHub</span></div><div class="sk" style="--c:#ff9900"><img src="assets/icons/amazonwebservices.svg" alt="AWS" loading="lazy" class="inv"><span>AWS</span><small>exposure</small></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk" style="--c:#a259ff"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk" style="--c:#007acc"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk" style="--c:#ff6c37"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
   </div>
 </section>
 
@@ -440,6 +464,18 @@ palIn.addEventListener('input',()=>{sel=0;render()});
 palIn.addEventListener('keydown',e=>{const f=render();if(e.key==='ArrowDown'){sel=(sel+1)%f.length;render()}else if(e.key==='ArrowUp'){sel=(sel-1+f.length)%f.length;render()}
   else if(e.key==='Enter'&&f[sel]){palList.querySelectorAll('a')[sel].click();closePal()}});
 pal.addEventListener('click',e=>{if(e.target===pal||e.target.closest('a'))closePal()});
+
+
+/* skills effects */
+document.querySelectorAll('.sk-cat').forEach(cat=>{
+  cat.querySelectorAll('.sk').forEach((t,i)=>t.style.setProperty('--i',i));
+  cat.addEventListener('mousemove',e=>{const r=cat.getBoundingClientRect();cat.style.setProperty('--mx',(e.clientX-r.left)+'px');cat.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+document.querySelectorAll('.sk').forEach(t=>{
+  t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    t.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateY(-3px)`});
+  t.addEventListener('mouseleave',()=>{t.style.transform=''});
+});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
