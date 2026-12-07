@@ -92,6 +92,22 @@ pre{font-family:var(--mono);font-size:13.5px;line-height:1.75;padding:18px 0;ove
 pre .l{display:block;padding:0 18px 0 0}
 pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:42px;padding-right:16px;text-align:right;color:#484f58;user-select:none}
 
+
+/* skills */
+.sk-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sk-cat{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px}
+.sk-cat h3{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:500}
+.sk-cat h3 b{color:var(--green);font-weight:500}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);transition:.2s;text-align:center;position:relative}
+.sk:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(63,185,80,.6)}
+.sk img,.sk .ico{width:38px;height:38px;object-fit:contain}
+.sk .ico{display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:9px;background:rgba(210,168,255,.1)}
+.sk img.inv{filter:brightness(0) invert(1)}
+.sk span{font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.25}
+.sk small{font-family:var(--mono);font-size:10px;color:var(--orange);margin-top:-4px}
+@media(max-width:900px){.sk-wrap{grid-template-columns:1fr}.sk-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
+
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px;display:flex;flex-direction:column;transition:.25s;position:relative}
@@ -170,7 +186,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
 <nav><div class="wrap navin">
   <a href="#top" class="brand"><span class="g">~</span>/bhavadharani<span class="cur"></span></a>
   <div class="links">
-    <a href="#about"><span>./</span>about</a><a href="#projects"><span>./</span>projects</a><a href="#experience"><span>./</span>experience</a><a href="#contact"><span>./</span>contact</a>
+    <a href="#about"><span>./</span>about</a><a href="#skills"><span>./</span>skills</a><a href="#projects"><span>./</span>projects</a><a href="#experience"><span>./</span>experience</a><a href="#contact"><span>./</span>contact</a>
   </div>
   <span class="kbd" id="openPal">⌘ K</span>
 </div></nav>
@@ -219,6 +235,17 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
       <div class="tabs"><span class="on">about.ts</span><span>stack.json</span><span>README.md</span></div>
 <pre><span class="l"><span class="p">const</span> <span class="c">bhavadharani</span> <span class="r">=</span> {</span><span class="l">  role: <span class="y">"Frontend-Focused Full Stack Developer"</span>,</span><span class="l">  experience: <span class="y">"3 years 9 months"</span>,</span><span class="l">  lastRole: <span class="y">"Product Engineer @ T2C (TSquaredC)"</span>,</span><span class="l">  frontend: [<span class="y">"React"</span>, <span class="y">"TypeScript"</span>, <span class="y">"Redux Toolkit"</span>, <span class="y">"Zustand"</span>, <span class="y">"Ionic"</span>],</span><span class="l">  backend: [<span class="y">"Node.js"</span>, <span class="y">"REST APIs"</span>, <span class="y">"PostgreSQL"</span>, <span class="y">"Python FastAPI"</span>],</span><span class="l">  quality: [<span class="y">"Jest"</span>, <span class="y">"React Testing Library"</span>, <span class="y">"Docker"</span>, <span class="y">"GitHub Actions"</span>],</span><span class="l">  loves: [<span class="y">"pixel-perfect UIs"</span>, <span class="y">"reusable components"</span>, <span class="y">"shipping on time"</span>],</span><span class="l">  openTo: [<span class="y">"Chennai"</span>, <span class="y">"Coimbatore"</span>, <span class="y">"Bengaluru"</span>],</span><span class="l">  availability: <span class="g">"immediate"</span>, <span class="m">// ready to join today</span></span><span class="l">};</span><span class="l"></span><span class="l"><span class="p">export default</span> <span class="c">bhavadharani</span>;</span></pre>
     </div>
+  </div>
+</section>
+
+<section class="wrap" id="skills">
+  <div class="cmd"><b>$</b> cat package.json | jq .skills</div>
+  <h2>Skills &amp; tools</h2>
+  <div class="sk-wrap">
+    <div class="sk-cat reveal"><h3><b>"frontend"</b>: // Frontend</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk"><img src="assets/icons/vitejs.svg" alt="Vite" loading="lazy"><span>Vite</span></div><div class="sk"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"backend"</b>: // Backend &amp; Data</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/nodejs.svg" alt="Node.js" loading="lazy"><span>Node.js</span></div><div class="sk"><img src="assets/icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div><div class="sk"><img src="assets/icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div><div class="sk"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div><div class="sk"><img src="assets/icons/microsoftsqlserver.svg" alt="SQL Server" loading="lazy"><span>SQL Server</span></div><div class="sk"><img src="assets/icons/oracle.svg" alt="Oracle" loading="lazy"><span>Oracle</span></div><div class="sk"><img src="assets/icons/firebase.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div><div class="sk"><img src="assets/icons/salesforce.svg" alt="Salesforce LWC" loading="lazy"><span>Salesforce LWC</span></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"quality"</b>: // Testing &amp; DevOps</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/jest.svg" alt="Jest" loading="lazy"><span>Jest</span></div><div class="sk"><img src="assets/icons/vitest.svg" alt="Vitest" loading="lazy"><span>Vitest</span></div><div class="sk"><div class="ico">🐙</div><span>React Testing Library</span></div><div class="sk"><img src="assets/icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div><div class="sk"><img src="assets/icons/githubactions.svg" alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div><div class="sk"><img src="assets/icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div><div class="sk"><img src="assets/icons/github.svg" alt="GitHub" loading="lazy" class="inv"><span>GitHub</span></div><div class="sk"><img src="assets/icons/amazonwebservices.svg" alt="AWS" loading="lazy" class="inv"><span>AWS</span><small>exposure</small></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
   </div>
 </section>
 
@@ -401,7 +428,7 @@ setTimeout(autoType,900);
 
 /* command palette */
 const pal=document.getElementById('pal'),palIn=document.getElementById('palIn'),palList=document.getElementById('palList');
-const items=[['about','#about'],['projects','#projects'],['experience','#experience'],['contact','#contact'],['resume.pdf','Bhavadharani_T_Resume.pdf'],['github',G],['linkedin',L]];
+const items=[['about','#about'],['skills','#skills'],['projects','#projects'],['experience','#experience'],['contact','#contact'],['resume.pdf','Bhavadharani_T_Resume.pdf'],['github',G],['linkedin',L]];
 let sel=0;
 function render(){const q=palIn.value.toLowerCase();const f=items.filter(i=>i[0].includes(q));sel=Math.min(sel,Math.max(f.length-1,0));
   palList.innerHTML=f.map((i,n)=>`<a href="${i[1]}" class="${n===sel?'sel':''}" ${i[1].startsWith('http')||i[1].endsWith('.pdf')?'target="_blank"':''}><span>&gt; ${i[0]}</span><span>↵</span></a>`).join('');return f}
