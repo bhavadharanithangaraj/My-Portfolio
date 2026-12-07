@@ -63,11 +63,18 @@ h1{font-family:var(--mono);font-size:clamp(38px,5.4vw,64px);line-height:1.05;let
 .bar i{width:12px;height:12px;border-radius:50%}
 .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
 .bar span{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:52px}
-.tbody{height:380px;overflow-y:auto;padding:16px 18px;font-family:var(--mono);font-size:13.2px;line-height:1.7;cursor:text}
+.tbody{height:330px;overflow-y:auto;padding:16px 18px;font-family:var(--mono);font-size:13.2px;line-height:1.7;cursor:text}
 .tbody::-webkit-scrollbar{width:6px}.tbody::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 .line{white-space:pre-wrap;word-break:break-word}
-.inrow{display:flex;white-space:pre}
-.inrow input{margin-left:2px}
+.inrow{position:relative;white-space:pre-wrap;word-break:break-all}
+.inrow input{position:absolute;inset:0;opacity:0;width:100%;border:0;background:transparent;color:transparent;caret-color:transparent;font:inherit}
+.cur{display:inline-block;width:.62em;height:1.15em;background:var(--green);vertical-align:-.2em;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px rgba(63,185,80,.7)}
+.ghost{color:#3d444d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chip-c{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;transition:.2s}
+.chip-c:hover{color:var(--green);border-color:var(--green)}
+.chip-c.pri{color:var(--green);border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.08)}
+.welcome b{color:var(--text)}
 .inrow input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--green)}
 .tbody a{color:var(--cyan);text-decoration:underline}
 .hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
@@ -80,7 +87,7 @@ section,section.wrap{padding-top:84px;padding-bottom:20px}
 h2{font-family:var(--mono);font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px;margin-bottom:32px}
 
 /* about */
-.about-head{font-size:clamp(22px,2.8vw,32px);line-height:1.3;font-weight:600;letter-spacing:-.5px;max-width:900px;margin:-14px 0 14px}
+.about-head{font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:600;max-width:900px;margin:-16px 0 26px;color:var(--text)}
 .about-head .hl{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .about-head .hl2{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .about-sub{color:var(--muted);font-size:16.5px;max-width:820px;margin-bottom:34px}
@@ -157,6 +164,41 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
 .plinks{display:flex;gap:14px;margin-top:14px;font-family:var(--mono);font-size:13px}
 .plinks a{color:var(--green)}.plinks a:hover{text-decoration:underline}
 .metric{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--green);line-height:1;margin:2px 0 6px}
+
+
+/* project v2 */
+.psub{font-family:var(--mono);font-size:15px;margin-bottom:16px;font-weight:500}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wp,.sp{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.wp:hover,.sp:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(63,185,80,.5)}
+.cover{height:132px;position:relative;display:flex;align-items:flex-end;gap:10px;padding:16px 18px;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent)}
+.cv-emo{font-size:46px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));position:relative;z-index:1;transition:transform .35s}
+.wp:hover .cv-emo{transform:scale(1.12) rotate(-6deg)}
+.cv-k{font-family:var(--mono);font-weight:700;font-size:20px;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cv-b{position:absolute;top:14px;right:14px;z-index:1;background:rgba(1,4,9,.55);font-family:var(--mono);font-size:11px}
+.cv-iim{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#38bdf8)}
+.cv-mahe{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#fbbf24)}
+.cv-realm{background:linear-gradient(135deg,#064e3b,#059669 55%,#34d399)}
+.cv-bam{background:linear-gradient(135deg,#4c1d95,#a21caf 55%,#f472b6)}
+.cv-hl{height:100%;background:linear-gradient(135deg,#0f172a,#6d28d9 55%,#22d3ee);align-items:center;justify-content:center;flex-direction:column}
+.pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-family:var(--mono);font-size:17px;margin-bottom:8px}
+.pbody p{color:var(--muted);font-size:14.5px;flex:1}
+.pbody p b{color:var(--text);font-weight:600}
+.thumb{display:block;border-bottom:1px solid var(--line)}
+.tbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0b0f14;border-bottom:1px solid var(--line)}
+.tbar i{width:9px;height:9px;border-radius:50%;background:#30363d}
+.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0f14}
+.timg img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease}
+.sp:hover .timg img{transform:scale(1.06)}
+.tov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(1,4,9,.55);opacity:0;transition:.3s}
+.tov span{font-family:var(--mono);font-size:13px;font-weight:700;color:#04260f;background:var(--green);padding:8px 14px;border-radius:8px;transform:translateY(8px);transition:.3s}
+.sp:hover .tov{opacity:1}.sp:hover .tov span{transform:none}
+@media(max-width:900px){.wgrid,.sgrid{grid-template-columns:1fr}}
 
 /* git log */
 .log{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:22px 24px;font-family:var(--mono);font-size:13.5px}
@@ -243,7 +285,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
       <div class="bar"><i></i><i></i><i></i><span>bhavadharani@portfolio: ~</span></div>
       <div class="tbody" id="tbody"></div>
     </div>
-    <div class="hint">interactive — try <code>help</code>, <code>projects</code> or <code>sudo hire-me</code></div>
+    <div class="chips"><span class="m mono" style="font-size:12px;align-self:center">quick run:</span><button class="chip-c pri" data-cmd="help">help</button><button class="chip-c" data-cmd="whoami">whoami</button><button class="chip-c" data-cmd="projects">projects</button><button class="chip-c" data-cmd="skills">skills</button><button class="chip-c" data-cmd="contact">contact</button><button class="chip-c" data-cmd="sudo hire-me">sudo hire-me</button></div>
   </div>
 </header>
 
@@ -259,8 +301,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
 <section class="wrap" id="about">
   <div class="cmd"><b>$</b> cat about.ts</div>
   <h2>About me</h2>
-  <p class="about-head reveal">Frontend-focused full stack developer who turns <span class="hl">Figma designs</span> into <span class="hl2">fast, pixel-perfect products</span>, from first commit to go-live. 🚀</p>
-  <p class="about-sub reveal">3.9 years of shipping React + TypeScript apps for <b>IIM Udaipur</b>, <b>Manipal (10+ campuses)</b> and an app live on the <b>App Store &amp; Play Store</b>. I love clean components, smooth UX and turning messy requirements into products people actually use.</p>
+  <p class="about-head reveal">I turn <span class="hl">Figma designs</span> into <span class="hl2">fast, pixel-perfect products</span> 🚀</p>
   <div class="about">
     <div class="reveal">
       <div class="avatar"><img src="assets/bhavadharani.jpg" alt="Bhavadharani T"></div>
@@ -277,63 +318,67 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
   <div class="cmd"><b>$</b> cat package.json | jq .skills</div>
   <h2>Skills &amp; tools</h2>
   <div class="sk-wrap">
-    <div class="sk-cat reveal sk-full"><h3><b>"frontend"</b>: // Frontend <em class="wk core">core strength</em></h3><div class="sk-grid"><div class="sk" style="--c:#61dafb"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk" style="--c:#ffffff"><img src="assets/icons/nextjs.svg" alt="Next.js" loading="lazy" class="inv1"><span>Next.js</span><small>basics</small></div><div class="sk" style="--c:#3178c6"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk" style="--c:#f7df1e"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk" style="--c:#e34f26"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk" style="--c:#1572b6"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk" style="--c:#764abc"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk" style="--c:#a5764a"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk" style="--c:#ca4245"><img src="assets/icons/reactrouter.svg" alt="React Router" loading="lazy"><span>React Router</span></div><div class="sk" style="--c:#007fff"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk" style="--c:#3880ff"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk" style="--c:#dd0031"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div><div class="sk" style="--c:#79c0ff"><div class="ico">🪝</div><span>React Hooks</span></div><div class="sk" style="--c:#79c0ff"><div class="ico">🧩</div><span>Context API</span></div><div class="sk" style="--c:#79c0ff"><div class="ico">📱</div><span>Responsive Design</span></div><div class="sk" style="--c:#79c0ff"><div class="ico">♿</div><span>Accessibility</span><small>ARIA</small></div><div class="sk" style="--c:#79c0ff"><div class="ico">🧾</div><span>Complex Forms</span><small>validation</small></div><div class="sk" style="--c:#79c0ff"><div class="ico">🎬</div><span>Video.js</span><small>HTML5 video</small></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"frontend"</b>: // Frontend <em class="wk core">core</em></h3><div class="sk-grid"><div class="sk" style="--c:#61dafb"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk" style="--c:#ffffff"><img src="assets/icons/nextjs.svg" alt="Next.js" loading="lazy" class="inv1"><span>Next.js</span><small>basics</small></div><div class="sk" style="--c:#3178c6"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk" style="--c:#f7df1e"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk" style="--c:#e34f26"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk" style="--c:#1572b6"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk" style="--c:#764abc"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk" style="--c:#a5764a"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk" style="--c:#ca4245"><img src="assets/icons/reactrouter.svg" alt="React Router" loading="lazy"><span>React Router</span></div><div class="sk" style="--c:#007fff"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk" style="--c:#3880ff"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk" style="--c:#dd0031"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div></div></div>
     <div class="sk-cat reveal"><h3><b>"backend"</b>: // Backend &amp; Data <em class="wk">working knowledge</em></h3><div class="sk-grid"><div class="sk" style="--c:#5fa04e"><img src="assets/icons/nodejs.svg" alt="Node.js" loading="lazy"><span>Node.js</span><small>REST APIs</small></div><div class="sk" style="--c:#ffd43b"><img src="assets/icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div><div class="sk" style="--c:#009688"><img src="assets/icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div><div class="sk" style="--c:#4169e1"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div><div class="sk" style="--c:#cc2927"><img src="assets/icons/microsoftsqlserver.svg" alt="SQL Server" loading="lazy"><span>SQL Server</span></div><div class="sk" style="--c:#ffca28"><img src="assets/icons/firebase.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div><div class="sk" style="--c:#00a1e0"><img src="assets/icons/salesforce.svg" alt="Salesforce LWC" loading="lazy"><span>Salesforce LWC</span></div></div></div>
     <div class="sk-cat reveal"><h3><b>"quality"</b>: // Testing &amp; DevOps</h3><div class="sk-grid"><div class="sk" style="--c:#c21325"><img src="assets/icons/jest.svg" alt="Jest" loading="lazy"><span>Jest</span></div><div class="sk" style="--c:#6e9f18"><img src="assets/icons/vitest.svg" alt="Vitest" loading="lazy"><span>Vitest</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🐙</div><span>React Testing Library</span></div><div class="sk" style="--c:#2496ed"><img src="assets/icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div><div class="sk" style="--c:#2088ff"><img src="assets/icons/githubactions.svg" alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div><div class="sk" style="--c:#f05032"><img src="assets/icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div><div class="sk" style="--c:#e6edf3"><img src="assets/icons/github.svg" alt="GitHub" loading="lazy" class="inv"><span>GitHub</span></div><div class="sk" style="--c:#ff9900"><img src="assets/icons/amazonwebservices.svg" alt="AWS" loading="lazy" class="inv"><span>AWS</span><small>exposure</small></div></div></div>
-    <div class="sk-cat reveal sk-full"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk" style="--c:#a259ff"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk" style="--c:#007acc"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk" style="--c:#ff6c37"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
+    <div class="sk-cat reveal"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk" style="--c:#a259ff"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk" style="--c:#007acc"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk" style="--c:#ff6c37"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
   </div>
 </section>
 
 <section class="wrap" id="projects">
   <div class="cmd"><b>$</b> ls ~/projects --sort=impact</div>
   <h2>Things I've shipped</h2>
-  <div class="grid">
-    <div class="proj wide reveal">
-      <div class="ph"><span class="path">work/iim-udaipur-portal</span><span class="badge live">● production</span></div>
-      <h3>IIM Udaipur Admissions Portal</h3>
-      <p>The One-Year MBA application portal. Built reusable React components and multi-step application forms with validation and fully responsive layouts, and supported it from UAT through go-live.</p>
-      <div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#f1e05a">JavaScript</span><span style="--d:#563d7c">CSS3</span></div>
-    </div>
-    <div class="proj reveal">
-      <div class="ph"><span class="path">work/manipal-portal</span><span class="badge live">● production</span></div>
-      <div class="metric">10+</div>
-      <h3>Manipal Admissions Portal</h3>
-      <p>Admissions portal live across 10+ Manipal campuses.</p>
-      <div class="langs"><span style="--d:#00a1e0">Salesforce LWC</span><span style="--d:#1797c0">Apex</span></div>
-    </div>
-    <div class="proj reveal">
-      <div class="ph"><span class="path">work/realm-app</span><span class="badge live">● app stores</span></div>
-      <h3>Realm — Real Estate App</h3>
-      <p>One React codebase shipped as web, iOS and Android with an admin dashboard. Live on the App Store and Play Store.</p>
-      <div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3880ff">Ionic</span><span style="--d:#3178c6">TypeScript</span></div>
-    </div>
-    <div class="proj wide reveal">
-      <div class="ph"><span class="path">work/bam-cinema</span><span class="badge">● client</span></div>
-      <h3>BAM — Cinema Networking Platform</h3>
-      <p>A LinkedIn-style platform for cinema professionals with an Instagram-style video feed (HTML5 Video, Video.js), built from scratch on a shared component library with Zustand state and Jest tests.</p>
-      <div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3178c6">TypeScript</span><span style="--d:#764abc">Zustand</span><span style="--d:#99425b">Jest</span></div>
-    </div>
-    <div class="proj reveal">
-      <div class="ph"><span class="path">side/plano</span><span class="badge live">● live</span></div>
-      <h3>Plano — AI Task Planner</h3>
-      <p>An AI agent that plans, creates and updates your tasks through tool calling, with retries and model fallback.</p>
-      <div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div>
-      <div class="plinks"><a href="https://plano-app.onrender.com" target="_blank">live ↗</a></div>
-    </div>
-    <div class="proj reveal">
-      <div class="ph"><span class="path">side/hirelens</span><span class="badge live">● live</span></div>
-      <h3>HireLens — Resume Matcher</h3>
-      <p>Drop in a resume and a JD, get an AI match report from a prompt-engineered LLM pipeline.</p>
-      <div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div>
-      <div class="plinks"><a href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank">live ↗</a></div>
-    </div>
-    <div class="proj reveal">
-      <div class="ph"><span class="path">side/taskflow-api</span><span class="badge">● tested</span></div>
-      <h3>TaskFlow API</h3>
-      <p>A secure REST API with JWT auth and bcrypt, validation, parameterized SQL, 14 API tests, Docker and CI.</p>
-      <div class="langs"><span style="--d:#3fb950">Node.js</span><span style="--d:#336791">PostgreSQL</span><span style="--d:#2496ed">Docker</span></div>
-      <div class="plinks"><a href="https://github.com/bhavadharanithangaraj/taskflow-api" target="_blank">code ↗</a></div>
-    </div>
+
+  <div class="psub"><span class="g">./</span>work <span class="m">— shipped at T2C (TSquaredC)</span></div>
+  <div class="wgrid">
+      <article class="wp reveal">
+        <div class="cover cv-iim"><span class="cv-emo">🎓</span><span class="cv-k">IIM Udaipur</span><span class="badge live cv-b">● live</span></div>
+        <div class="pbody"><h3>IIM Udaipur — Admissions Portal &amp; Websites</h3><p>Built the One-Year MBA application portal in React with reusable components and validated multi-step forms, plus responsive MBA program websites. Took it from UAT to go-live.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#f1e05a">JavaScript</span><span style="--d:#00a1e0">Salesforce LWC</span></div></div>
+      </article>
+
+      <article class="wp reveal">
+        <div class="cover cv-mahe"><span class="cv-emo">🏛️</span><span class="cv-k">Manipal (MAHE)</span><span class="badge live cv-b">● 10+ campuses</span></div>
+        <div class="pbody"><h3>Manipal — Admissions Portal &amp; Websites</h3><p>Built application flows for the admissions portal live across <b>10+ Manipal campuses</b>, and MAHE websites with standalone HTML application forms.</p><div class="langs"><span style="--d:#00a1e0">Salesforce LWC</span><span style="--d:#1797c0">Apex</span><span style="--d:#e34f26">HTML/CSS</span></div></div>
+      </article>
+
+      <article class="wp reveal">
+        <div class="cover cv-realm"><span class="cv-emo">🏠</span><span class="cv-k">Realm</span><span class="badge live cv-b">● app stores</span></div>
+        <div class="pbody"><h3>Realm — Real Estate App</h3><p>One React codebase shipped as web, iOS and Android apps with an admin dashboard. <b>Live on the App Store &amp; Play Store.</b></p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3880ff">Ionic</span><span style="--d:#3178c6">TypeScript</span></div></div>
+      </article>
+
+      <article class="wp reveal">
+        <div class="cover cv-bam"><span class="cv-emo">🎬</span><span class="cv-k">BAM</span><span class="badge live cv-b">● client product</span></div>
+        <div class="pbody"><h3>BAM — Cinema Networking Platform</h3><p>A LinkedIn-style platform for cinema professionals. Built an Instagram-style video feed (HTML5 Video, Video.js) on a shared component library, with Jest tests.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3178c6">TypeScript</span><span style="--d:#764abc">Zustand</span><span style="--d:#e2a33b">Video.js</span></div></div>
+      </article>
+
+  </div>
+
+  <div class="psub" style="margin-top:44px"><span class="g">./</span>personal <span class="m">— side projects, click to open the live demo</span></div>
+  <div class="sgrid">
+      <article class="sp reveal">
+        <a class="thumb" href="https://plano-app.onrender.com" target="_blank" rel="noopener">
+          <div class="tbar"><i></i><i></i><i></i><span>plano-app.onrender.com</span></div>
+          <div class="timg"><img src="assets/projects/plano.jpg" alt="Plano — AI Task Planner screenshot" loading="lazy"><div class="tov"><span>Open live demo ↗</span></div></div>
+        </a>
+        <div class="pbody"><h3>Plano — AI Task Planner</h3><p>An AI agent that plans, creates and updates your tasks through tool calling, with retries and model fallback.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div><div class="plinks"><a href="https://plano-app.onrender.com" target="_blank">live ↗</a></div></div>
+      </article>
+
+      <article class="sp reveal">
+        <a class="thumb" href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank" rel="noopener">
+          <div class="tbar"><i></i><i></i><i></i><span>hirelens · github.io</span></div>
+          <div class="timg"><div class="cover cv-hl"><span class="cv-emo">🔍</span><span class="cv-k">AI match report</span></div><div class="tov"><span>Open live demo ↗</span></div></div>
+        </a>
+        <div class="pbody"><h3>HireLens — Resume Matcher</h3><p>Drop in a resume and a JD, get an AI match report from a prompt-engineered LLM pipeline.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div><div class="plinks"><a href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank">live ↗</a></div></div>
+      </article>
+
+      <article class="sp reveal">
+        <a class="thumb" href="https://taskflow-api-gamma.vercel.app" target="_blank" rel="noopener">
+          <div class="tbar"><i></i><i></i><i></i><span>taskflow · vercel.app</span></div>
+          <div class="timg"><img src="assets/projects/taskflow.jpg" alt="TaskFlow — Task Manager screenshot" loading="lazy"><div class="tov"><span>Open live demo ↗</span></div></div>
+        </a>
+        <div class="pbody"><h3>TaskFlow — Task Manager</h3><p>A secure REST API with JWT + bcrypt, validation, parameterized SQL, 14 API tests, Docker and CI, with a React UI.</p><div class="langs"><span style="--d:#3fb950">Node.js</span><span style="--d:#336791">PostgreSQL</span><span style="--d:#61dafb">React</span></div><div class="plinks"><a href="https://taskflow-api-gamma.vercel.app" target="_blank">live ↗</a><a href="https://github.com/bhavadharanithangaraj/taskflow-api" target="_blank">code ↗</a></div></div>
+      </article>
+
   </div>
 </section>
 
@@ -444,22 +489,30 @@ Reach me at <a href="mailto:bhavadharani0757@gmail.com">bhavadharani0757@gmail.c
  ls:()=>`about.ts  projects/  experience.log  resume.pdf  contact.sh`,
 };
 function out(html){const d=document.createElement('div');d.className='line';d.innerHTML=html;tb.insertBefore(d,inrow);tb.scrollTop=tb.scrollHeight}
-const inrow=document.createElement('div');inrow.className='inrow';inrow.innerHTML=P+'<input id="tin" spellcheck="false" autocomplete="off" aria-label="terminal input">';
-tb.appendChild(inrow);const tin=inrow.querySelector('input');
+const inrow=document.createElement('div');inrow.className='inrow';
+inrow.innerHTML=P+'<span id="typed"></span><span class="cur"></span><span class="ghost" id="ghost">help</span><input id="tin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="terminal input">';
+tb.appendChild(inrow);const tin=inrow.querySelector('input'),typed=document.getElementById('typed'),ghost=document.getElementById('ghost');
+let used=false;
+function sync(){typed.textContent=tin.value;ghost.style.display=(!used&&!tin.value)?'inline':'none'}
 const hist=[];let hi=0;
-function run(c){c=c.trim();out(P+c.replace(/</g,'&lt;'));if(!c)return;hist.push(c);hi=hist.length;
-  if(c==='clear'){tb.querySelectorAll('.line').forEach(e=>e.remove());return}
-  const f=cmds[c.toLowerCase()];out(f?f():`command not found: ${c.replace(/</g,'&lt;')} — try <span class="g">help</span>`)}
-tin.addEventListener('keydown',e=>{if(e.key==='Enter'){run(tin.value);tin.value=''}
-  else if(e.key==='ArrowUp'&&hi>0){tin.value=hist[--hi]}else if(e.key==='ArrowDown'&&hi<hist.length){tin.value=hist[++hi]||''}
-  else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(cmds).find(k=>k.startsWith(tin.value));if(m)tin.value=m}});
+function run(c){c=c.trim();out(P+c.replace(/</g,'&lt;'));used=true;if(!c){sync();return}hist.push(c);hi=hist.length;
+  if(c==='clear'){tb.querySelectorAll('.line').forEach(e=>e.remove());sync();return}
+  const f=cmds[c.toLowerCase()];out(f?f():`command not found: ${c.replace(/</g,'&lt;')} — try <span class="g">help</span>`);sync()}
+tin.addEventListener('input',sync);
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'){run(tin.value);tin.value='';sync()}
+  else if(e.key==='ArrowUp'&&hi>0){tin.value=hist[--hi];sync()}else if(e.key==='ArrowDown'&&hi<hist.length){tin.value=hist[++hi]||'';sync()}
+  else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(cmds).find(k=>k.startsWith(tin.value||'h'));if(m){tin.value=m;sync()}}});
 tb.addEventListener('click',()=>tin.focus({preventScroll:true}));
-/* boot sequence */
-const boot=['whoami','skills'];
-out('<span class="m">Welcome to bhavadharani.dev — type <span class="g">help</span> to get started</span>');
-let bi=0;function autoType(){if(bi>=boot.length)return;const c=boot[bi++];let k=0;
-  (function step(){tin.value=c.slice(0,++k);if(k<c.length)setTimeout(step,70);else setTimeout(()=>{run(c);tin.value='';setTimeout(autoType,700)},350)})()}
-setTimeout(autoType,900);
+document.querySelectorAll('.chip-c').forEach(b=>b.addEventListener('click',()=>{run(b.dataset.cmd);tin.focus({preventScroll:true})}));
+/* welcome: headline only */
+out(`<div class="welcome"><span class="o" style="font-size:15px;font-weight:700">Bhavadharani T</span>
+<b>Frontend-Focused Full Stack Developer</b>
+<span class="m">React · TypeScript · Node.js · 3.9 yrs shipping real products</span>
+<span class="m">📍 Coimbatore, India · </span><span class="g">⚡ immediate joiner</span>
+
+👋 This terminal is <span class="g">interactive</span>, go ahead and type.
+<span class="y">→</span> Type <span class="g" style="font-weight:700">help</span> and press <span class="c">Enter</span> to explore</div>`);
+sync();
 
 /* command palette */
 const pal=document.getElementById('pal'),palIn=document.getElementById('palIn'),palList=document.getElementById('palList');
