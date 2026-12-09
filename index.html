@@ -51,6 +51,10 @@ h1{font-family:var(--mono);font-size:clamp(38px,5.4vw,64px);line-height:1.05;let
 .role .tw{border-right:2px solid var(--green);padding-right:4px}
 .lead{color:var(--muted);font-size:17px;max-width:540px}
 .lead b{color:var(--text);font-weight:600}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 4px;max-width:560px}
+.trust-l{font-family:var(--mono);font-size:12.5px;color:var(--muted);width:100%;margin-bottom:2px}
+.tpill{font-size:13.5px;font-weight:600;color:var(--text);padding:6px 12px;border-radius:999px;border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.08);box-shadow:0 0 18px -8px rgba(63,185,80,.6);transition:.2s}
+.tpill:hover{transform:translateY(-2px);border-color:var(--green)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .btn{font-family:var(--mono);font-size:13.5px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);transition:.2s;display:inline-flex;gap:8px;align-items:center}
 .btn:hover{border-color:var(--green);transform:translateY(-2px)}
@@ -253,6 +257,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
   .status{font-size:11px}
   .about>*{min-width:0}
   .sbar .hide{display:none}
+  .trust{gap:6px}.tpill{font-size:12px;padding:5px 9px}
 }
 </style>
 </head>
@@ -274,6 +279,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
     <h1 class="reveal">Bhavadharani T<span class="g">.</span></h1>
     <div class="role reveal"><span class="m">&gt; </span><span class="tw" id="tw"></span></div>
     <p class="lead reveal">A <b>Frontend-Focused Full Stack Developer</b> with <b>3.9 years</b> of shipping production web and mobile apps with <b>React, TypeScript and Node.js</b>, from Figma to go-live.</p>
+    <div class="trust reveal"><span class="trust-l">🎓 Built platforms for top institutes</span><span class="tpill">IIM Udaipur</span><span class="tpill">Manipal (MAHE)</span><span class="tpill">KJ Somaiya</span></div>
     <div class="cta reveal">
       <a href="#projects" class="btn pri">$ view --projects</a>
       <a href="Bhavadharani_T_Resume.pdf" target="_blank" class="btn">resume.pdf ↓</a>
@@ -303,7 +309,6 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
   <div class="cmd"><b>$</b> cat about.ts</div>
   <h2>About me</h2>
   <p class="about-head reveal">I turn <span class="hl">Figma designs</span> into <span class="hl2">fast, pixel-perfect products</span> 🚀</p>
-  <p class="about-sub reveal">🎓 Built admission platforms for top institutes like <b>IIM&nbsp;Udaipur</b>, <b>Manipal&nbsp;(MAHE)</b> and <b>KJ&nbsp;Somaiya</b>, all live in production.</p>
   <div class="about">
     <div class="reveal">
       <div class="avatar"><img src="assets/bhavadharani.jpg" alt="Bhavadharani T"></div>
