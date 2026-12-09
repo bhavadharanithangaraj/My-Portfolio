@@ -42,7 +42,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.82);backdrop-filt
 
 /* hero */
 .hero>*{min-width:0}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:80px 0 70px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:80px 24px 70px}
 .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--green);border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.08);padding:5px 12px;border-radius:999px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .prompt{font-family:var(--mono);color:var(--muted);margin:26px 0 6px;font-size:15px}
@@ -243,7 +243,7 @@ pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;wid
 .reveal.on{opacity:1;transform:none}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:50px}
+  .hero{grid-template-columns:1fr;padding:50px 22px 60px}
   .links{display:none}
   .about{grid-template-columns:1fr}.avatar{width:180px}
   .grid{grid-template-columns:1fr}.proj.wide{grid-column:auto}
