@@ -236,6 +236,13 @@ body>header .wrap{display:flex;align-items:center;gap:34px;height:74px}
 .pills .p2{background:#fff}
 .pills .p2 em{font-style:normal;color:#2FB45A}
 .mini{margin:0 0 12px;font-size:14px;font-weight:700;color:#123B63;letter-spacing:.2px}
+@media (min-width:761px) and (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"i" "a" "m";gap:26px;max-width:720px;margin:0 auto;padding:calc(48px + var(--top)) 32px 230px;align-content:center}
+  .name{font-size:clamp(44px,7vw,64px)}
+  .ach h2{font-size:18px}
+  .tile b{font-size:17px}.tile span{font-size:14.5px}
+  .role{font-size:20px}.pills span{font-size:15.5px}.mini{font-size:15.5px}.rot{font-size:26px}
+}
 </style>
 <section class="hero" id="start">
   <svg class="birds" viewBox="0 0 120 50" aria-hidden="true"><path class="b1" d="M10 20 q8 -8 16 0 q8 -8 16 0"/><path class="b2" d="M58 10 q6 -6 12 0 q6 -6 12 0"/><path class="b3" d="M86 32 q5 -5 10 0 q5 -5 10 0"/></svg>
