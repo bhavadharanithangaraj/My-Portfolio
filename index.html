@@ -1,556 +1,558 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhavadharani T · Frontend-Focused Full Stack Developer</title>
-<meta name="description" content="Bhavadharani T — Frontend-Focused Full Stack Developer building fast, clean web and mobile apps with React, TypeScript and Node.js. Immediate joiner.">
-<meta property="og:title" content="Bhavadharani T · Frontend-Focused Full Stack Developer">
-<meta property="og:description" content="React · TypeScript · Node.js · 3.9 years shipping real products. Open to work.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhavadharani T – Frontend-focused Full Stack Developer</title>
+<meta name="claude:search" content="A bright, playful developer portfolio with a gentle game feel. A pixel character walks a trail-style progress bar while visitors scroll past sunny hills, colourful achievement tiles for shipped university portals, a tabbed quest log of client work, flip cards for side projects, a filterable skill inventory and a journey path.">
+<meta name="description" content="Bhavadharani T, frontend-focused full stack developer in Coimbatore. 3.3 years of React and TypeScript, building portals for IIM Udaipur, Manipal, FLAME University and KJ Somaiya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d1117;--bg2:#010409;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;
-  --green:#3fb950;--cyan:#79c0ff;--purple:#d2a8ff;--orange:#ffa657;--pink:#ff7b72;--yellow:#e3b341;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;padding-bottom:28px}
-body::before{content:"";position:fixed;inset:0;z-index:-1;
-  background-image:linear-gradient(rgba(48,54,61,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(48,54,61,.35) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
-.glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(140px);opacity:.14;z-index:-1;background:var(--green);top:-260px;right:-180px}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
-.g{color:var(--green)}.c{color:var(--cyan)}.p{color:var(--purple)}.o{color:var(--orange)}.r{color:var(--pink)}.y{color:var(--yellow)}.m{color:var(--muted)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.navin{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-family:var(--mono);font-weight:700;font-size:15px}
-.brand .cur{display:inline-block;width:9px;height:17px;background:var(--green);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.links{display:flex;gap:4px;font-family:var(--mono);font-size:13px}
-.links a{padding:6px 12px;border-radius:6px;color:var(--muted)}
-.links a:hover{background:var(--panel);color:var(--text)}
-.links a span{color:var(--green)}
-.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--muted);cursor:pointer;background:var(--panel)}
-.kbd:hover{color:var(--text);border-color:var(--green)}
-
-/* hero */
-.hero>*{min-width:0}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:80px 24px 70px}
-.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--green);border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.08);padding:5px 12px;border-radius:999px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.prompt{font-family:var(--mono);color:var(--muted);margin:26px 0 6px;font-size:15px}
-h1{font-family:var(--mono);font-size:clamp(38px,5.4vw,64px);line-height:1.05;letter-spacing:-1.5px;font-weight:700}
-.role{font-family:var(--mono);font-size:clamp(16px,2vw,20px);margin:16px 0 18px;min-height:30px}
-.role .tw{border-right:2px solid var(--green);padding-right:4px}
-.lead{color:var(--muted);font-size:17px;max-width:540px}
-.lead b{color:var(--text);font-weight:600}
-.trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 4px;max-width:560px}
-.trust-l{font-family:var(--mono);font-size:12.5px;color:var(--muted);width:100%;margin-bottom:2px}
-.tpill{font-size:13.5px;font-weight:600;color:var(--text);padding:6px 12px;border-radius:999px;border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.08);box-shadow:0 0 18px -8px rgba(63,185,80,.6);transition:.2s}
-.tpill:hover{transform:translateY(-2px);border-color:var(--green)}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.btn{font-family:var(--mono);font-size:13.5px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);transition:.2s;display:inline-flex;gap:8px;align-items:center}
-.btn:hover{border-color:var(--green);transform:translateY(-2px)}
-.btn.pri{background:var(--green);border-color:var(--green);color:#04260f;font-weight:700}
-.btn.pri:hover{box-shadow:0 8px 28px -8px var(--green)}
-
-/* terminal */
-.term{border:1px solid var(--line);border-radius:12px;background:var(--bg2);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(63,185,80,.05);overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
-.bar i{width:12px;height:12px;border-radius:50%}
-.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
-.bar span{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:52px}
-.tbody{height:330px;overflow-y:auto;padding:16px 18px;font-family:var(--mono);font-size:13.2px;line-height:1.7;cursor:text}
-.tbody::-webkit-scrollbar{width:6px}.tbody::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.line{white-space:pre-wrap;word-break:break-word}
-.inrow{position:relative;white-space:pre-wrap;word-break:break-all}
-.inrow input{position:absolute;inset:0;opacity:0;width:100%;border:0;background:transparent;color:transparent;caret-color:transparent;font:inherit}
-.cur{display:inline-block;width:.62em;height:1.15em;background:var(--green);vertical-align:-.2em;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px rgba(63,185,80,.7)}
-.ghost{color:#3d444d}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.chip-c{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;transition:.2s}
-.chip-c:hover{color:var(--green);border-color:var(--green)}
-.chip-c.pri{color:var(--green);border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.08)}
-.welcome b{color:var(--text)}
-.inrow input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--green)}
-.tbody a{color:var(--cyan);text-decoration:underline}
-.hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
-.hint code{color:var(--green)}
-
-/* sections */
-section,section.wrap{padding-top:84px;padding-bottom:20px}
-.cmd{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:8px}
-.cmd b{color:var(--green);font-weight:500}
-h2{font-family:var(--mono);font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px;margin-bottom:32px}
-
-/* about */
-.about-head{font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:600;max-width:900px;margin:-16px 0 26px;color:var(--text)}
-.about-head .hl{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.about-head .hl2{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.about-sub{color:var(--muted);font-size:16.5px;max-width:820px;margin-bottom:34px}
-.about-sub b{color:var(--text);font-weight:600}
-.about{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
-.avatar{border-radius:14px;padding:3px;background:linear-gradient(135deg,var(--green),var(--cyan),var(--purple))}
-.avatar img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;filter:saturate(1.05)}
-.avatar-cap{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
-.code{border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden}
-.tabs{display:flex;background:var(--panel);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
-.tabs span{padding:9px 16px;color:var(--muted);border-right:1px solid var(--line)}
-.tabs span.on{color:var(--text);background:var(--bg2);border-top:2px solid var(--orange)}
-pre{font-family:var(--mono);font-size:13.5px;line-height:1.75;padding:18px 0;overflow-x:auto;counter-reset:ln}
-pre .l{display:block;padding:0 18px 0 0}
-pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:42px;padding-right:16px;text-align:right;color:#484f58;user-select:none}
-
-
-/* skills */
-.sk-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.sk-cat{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;overflow:hidden;isolation:isolate}
-.sk-cat::before{content:"";position:absolute;inset:-1px;border-radius:14px;padding:1px;z-index:-1;
-  background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--green),var(--cyan),transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
-.sk-cat:hover::before{opacity:1;animation:spin 3s linear infinite}
-@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes spin{to{--ang:360deg}}
-.sk-cat::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:.3s;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(63,185,80,.10),transparent 45%)}
-.sk-cat:hover::after{opacity:1}
-.sk-cat h3{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:14px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.sk-cat h3 b{color:var(--green);font-weight:500}
-.sk-full{grid-column:1/-1}
-.wk.core{color:var(--green);border-color:rgba(63,185,80,.45)}
-.wk{font-style:normal;font-size:10.5px;color:var(--orange);border:1px solid rgba(255,166,87,.4);border-radius:999px;padding:1px 8px}
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;perspective:700px}
-.sk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:10px;
-  background:var(--bg2);text-align:center;position:relative;overflow:hidden;cursor:default;
-  transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s;
-  opacity:0;translate:0 14px;scale:.92}
-.sk-cat.on .sk{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--i,0)*45ms)}
-@keyframes pop{to{opacity:1;translate:0 0;scale:1}}
-.sk::before{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at 50% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);opacity:0;transition:.3s}
-.sk::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg)}
-.sk:hover{border-color:var(--c);box-shadow:0 12px 30px -14px var(--c),inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
-.sk:hover::before{opacity:1}
-.sk:hover::after{left:140%;transition:left .7s ease}
-.sk img,.sk .ico{width:38px;height:38px;object-fit:contain;position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),filter .35s;transform:translateZ(20px)}
-.sk:hover img,.sk:hover .ico{transform:translateZ(30px) scale(1.18) rotate(-4deg);filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--c) 70%,transparent))}
-.sk:hover img[src*="react.svg"]{animation:react-spin 2.4s linear infinite}
-@keyframes react-spin{to{transform:translateZ(30px) scale(1.18) rotate(360deg)}}
-.sk .ico{display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:9px;background:rgba(210,168,255,.1)}
-.sk img.inv{filter:brightness(0) invert(1)}
-.sk img.inv1{filter:invert(1)}
-.sk:hover img.inv1{filter:invert(1) drop-shadow(0 6px 14px rgba(255,255,255,.35))}
-.sk:hover img.inv{filter:brightness(0) invert(1) drop-shadow(0 6px 14px rgba(255,255,255,.35))}
-.sk span{font-family:var(--mono);font-size:12px;color:var(--text);line-height:1.25;position:relative;transform:translateZ(14px)}
-.sk small{font-family:var(--mono);font-size:10px;color:var(--orange);margin-top:-4px;position:relative}
-@media(max-width:900px){.sk-wrap{grid-template-columns:1fr}.sk-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
-@media(prefers-reduced-motion:reduce){.sk{opacity:1;translate:none;scale:1}.sk-cat.on .sk{animation:none}}
-
-/* projects */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px;display:flex;flex-direction:column;transition:.25s;position:relative}
-.proj:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(63,185,80,.5)}
-.proj.wide{grid-column:span 2}
-.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--mono);font-size:12px}
-.ph .path{color:var(--cyan)}
-.badge{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.badge.live{color:var(--green);border-color:rgba(63,185,80,.4)}
-.proj h3{font-family:var(--mono);font-size:18px;margin-bottom:8px}
-.proj p{color:var(--muted);font-size:14.5px;flex:1}
-.langs{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.langs span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--d,#8b949e);vertical-align:0}
-.plinks{display:flex;gap:14px;margin-top:14px;font-family:var(--mono);font-size:13px}
-.plinks a{color:var(--green)}.plinks a:hover{text-decoration:underline}
-.metric{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--green);line-height:1;margin:2px 0 6px}
-
-
-/* project v2 */
-.psub{font-family:var(--mono);font-size:15px;margin-bottom:16px;font-weight:500}
-.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.wp,.sp{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
-.wp:hover,.sp:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(63,185,80,.5)}
-.cover{height:132px;position:relative;display:flex;align-items:flex-end;gap:10px;padding:16px 18px;overflow:hidden}
-.cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent)}
-.cv-emo{font-size:46px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));position:relative;z-index:1;transition:transform .35s}
-.wp:hover .cv-emo{transform:scale(1.12) rotate(-6deg)}
-.cv-k{font-family:var(--mono);font-weight:700;font-size:20px;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.cv-b{position:absolute;top:14px;right:14px;z-index:1;background:rgba(1,4,9,.55);font-family:var(--mono);font-size:11px}
-.cv-iim{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#38bdf8)}
-.cv-mahe{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#fbbf24)}
-.cv-realm{background:linear-gradient(135deg,#064e3b,#059669 55%,#34d399)}
-.cv-bam{background:linear-gradient(135deg,#4c1d95,#a21caf 55%,#f472b6)}
-.cv-hl{height:100%;background:linear-gradient(135deg,#0f172a,#6d28d9 55%,#22d3ee);align-items:center;justify-content:center;flex-direction:column}
-.pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.pbody h3{font-family:var(--mono);font-size:17px;margin-bottom:8px}
-.pbody p{color:var(--muted);font-size:14.5px;flex:1}
-.pbody p b{color:var(--text);font-weight:600}
-.thumb{display:block;border-bottom:1px solid var(--line)}
-.tbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0b0f14;border-bottom:1px solid var(--line)}
-.tbar i{width:9px;height:9px;border-radius:50%;background:#30363d}
-.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
-.tbar span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.timg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0f14}
-.timg img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease}
-.sp:hover .timg img{transform:scale(1.06)}
-.tov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(1,4,9,.55);opacity:0;transition:.3s}
-.tov span{font-family:var(--mono);font-size:13px;font-weight:700;color:#04260f;background:var(--green);padding:8px 14px;border-radius:8px;transform:translateY(8px);transition:.3s}
-.sp:hover .tov{opacity:1}.sp:hover .tov span{transform:none}
-@media(max-width:900px){.wgrid,.sgrid{grid-template-columns:1fr}}
-
-/* git log */
-.log{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:22px 24px;font-family:var(--mono);font-size:13.5px}
-.commit{display:grid;grid-template-columns:22px 1fr;gap:12px;padding-bottom:22px;position:relative}
-.commit:not(:last-child)::after{content:"";position:absolute;left:5px;top:16px;bottom:0;width:2px;background:var(--line)}
-.node{width:12px;height:12px;border-radius:50%;border:2px solid var(--orange);margin-top:5px;background:var(--bg2)}
-.commit.head .node{background:var(--orange)}
-.chead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
-.hash{color:var(--yellow)}
-.ref{color:var(--cyan)}
-.ctitle{font-weight:700;font-size:15px}
-.cdate{color:var(--muted);font-size:12.5px;margin-left:auto}
-.commit ul{list-style:none;margin-top:8px;font-family:Inter;font-size:14.5px;color:#c9d1d9}
-.commit li{padding-left:18px;position:relative;margin-bottom:4px}
-.commit li::before{content:"+";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
-.stat{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;font-family:var(--mono)}
-.stat b{font-size:26px;color:var(--text);display:block}
-.stat span{font-size:12px;color:var(--muted)}
-.stat b em{font-style:normal;color:var(--green)}
-
-/* contact */
-.contact{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:40px;text-align:center}
-.contact h2{margin-bottom:10px}
-.contact p{color:var(--muted);margin-bottom:26px}
-
-/* status bar */
-.sbar{position:fixed;bottom:0;left:0;right:0;height:26px;background:#0b5a2a;color:#e6ffe9;font-family:var(--mono);font-size:11.5px;display:flex;align-items:center;gap:18px;padding:0 14px;z-index:30}
-.sbar .rt{margin-left:auto;display:flex;gap:18px}
-
-/* palette */
-.pal-bg{position:fixed;inset:0;background:rgba(1,4,9,.65);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:50}
-.pal-bg.on{display:flex}
-.pal{width:min(560px,92vw);border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;font-family:var(--mono)}
-.pal input{width:100%;padding:16px 18px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:15px;outline:0}
-.pal a{display:flex;justify-content:space-between;padding:11px 18px;font-size:13.5px;color:var(--muted)}
-.pal a:hover,.pal a.sel{background:rgba(63,185,80,.1);color:var(--text)}
-
-.about-sub{color:var(--muted);margin:-6px 0 26px;font-size:15.5px;line-height:1.6;max-width:900px}.about-sub b{color:var(--text)}
-.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding:50px 22px 60px}
-  .links{display:none}
-  .about{grid-template-columns:1fr}.avatar{width:180px}
-  .grid{grid-template-columns:1fr}.proj.wide{grid-column:auto}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .tbody{height:320px;font-size:12px}
-  .status{font-size:11px}
-  .about>*{min-width:0}
-  .sbar .hide{display:none}
-  .trust{gap:6px}.tpill{font-size:12px;padding:5px 9px}
-}
+:root{color-scheme:light;--ink:#1F2D3D;--sky:#8FD3FF;--deep:#2F6B3B;--sun:#FFC83D;--wood:#A86F3C;--sand:#F3D58A;--berry:#F2547D;--muted:#55637A;--cream:#FBFDF7;
+  --yel:#FFF1C9;--mint:#DDF5E4;--lilac:#ECE6FF;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;font-weight:700;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);background:var(--sun);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.w{background:#fff}
+.reveal{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:640px){.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+<style>
+/* work: open quest log */
+.qlog{position:relative;border-top:3px solid var(--ink)}
+.ql{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 48px;padding:30px 0;border-bottom:2px dashed #1F2D3D55}
+.qlh{position:relative;padding-left:58px}
+.qn{position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-family:'Archivo Black';font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.qlh h3{font-family:'Archivo Black';font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.05;color:var(--c);margin:0 0 8px}
+.qs{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:1px 10px;font-size:12.5px;font-weight:800;margin-right:8px}
+.qlh small{font-weight:700;color:var(--muted);font-size:14.5px}
+.qlb p{margin:0 0 8px;font-size:16px}
+.qlb .qlt{font-weight:800;font-size:18px}
+.qtags{font-size:14px!important;font-weight:700;color:var(--muted);margin-top:6px!important}
+.ql:hover .qn{transform:rotate(-12deg) scale(1.08)}.qn{transition:transform .2s}
+@media (max-width:760px){.ql{grid-template-columns:1fr;padding:22px 0}.qlb p:not(.qlt):not(.qtags){display:none}.qlb .qlt{font-size:16.5px}.qlh{padding-left:52px}.qn{width:38px;height:38px;font-size:13px}}
+/* projects: level select */
+.psel{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.lv{display:flex;flex-direction:column;gap:10px}
+.lv button{all:unset;cursor:pointer;display:block;padding:12px 16px;border-radius:14px;border:3px solid transparent;transition:background .15s,transform .15s}
+.lv button b{display:block;font-family:'Archivo Black';font-weight:400;font-size:20px;line-height:1.1}
+.lv button small{font-weight:700;color:var(--muted);font-size:13.5px}
+.lv button:hover{background:#ffffff99;transform:translateX(4px)}
+.lv button[aria-selected=true]{background:#fff;border-color:var(--ink);box-shadow:5px 5px 0 var(--c)}
+.lv button[aria-selected=true] b{color:var(--c)}
+.lv button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.pp.sw{animation:sw .35s ease}
+@keyframes sw{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.win{border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:#fff;transform:rotate(-1.5deg)}
+.win .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:3px solid var(--ink);background:#F4F6F8}
+.win .bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff}.win .bar i:first-child{background:var(--berry)}.win .bar i:nth-child(2){background:var(--sun)}
+.win .bar span{margin-left:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.scr{aspect-ratio:16/10;background:var(--c);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;position:relative}
+.scr::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#ffffff40 2px,transparent 2px);background-size:18px 18px}
+.scr span{position:relative;font-family:'Archivo Black';font-size:clamp(30px,4vw,48px);text-shadow:3px 3px 0 #1F2D3D66}
+.scr em{position:relative;font-style:normal;font-weight:800;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:0 12px;font-size:13px;margin-top:6px}
+.ptx h3{font-family:'Archivo Black';font-weight:400;font-size:28px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.ptx p{margin:0 0 12px}
+.lvb{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;font-family:'DM Sans';font-weight:800}
+.lvb i{width:8px;height:8px;border-radius:50%;background:#4ADE80}
+.ptx .note{background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}.ptx .note b{display:block;font-size:13px}
+@media (max-width:980px){.psel{grid-template-columns:1fr}.lv{flex-direction:row;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scroll-snap-type:x mandatory}.lv button{flex:none;scroll-snap-align:start;padding:8px 14px}.lv button b{font-size:17px}.pp{grid-template-columns:1fr;gap:18px}.win{transform:none}.scr{aspect-ratio:16/7}}
+/* skills: open shelf rows */
+.shelf{border-top:3px solid var(--ink)}
+.srow{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px 28px;align-items:center;padding:20px 0;border-bottom:2px dashed #1F2D3D55}
+.sl{display:flex;align-items:center;gap:12px}
+.sl svg{width:40px;height:40px;flex:none;background:var(--c);border:2px solid var(--ink);border-radius:12px;padding:5px;box-shadow:0 3px 0 var(--ink)}
+.sl svg *{stroke:#fff}.sl svg circle{fill:#fff}
+.sl h3{font-family:'Archivo Black';font-weight:400;font-size:19px;line-height:1.1;margin:0}
+.sl small{font-weight:700;color:var(--muted);font-size:13px}
+.sr{display:flex;flex-wrap:wrap;gap:8px 18px}
+.sk{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:16px}
+.sk::before{content:'';width:10px;height:10px;border-radius:3px;border:2px solid var(--ink)}
+.sk.work::before{background:#3A86FF}.sk.proj::before{background:var(--sun)}.sk.learn::before{background:var(--berry)}
+.sk.learn{color:var(--muted)}
+@media (max-width:760px){.srow{grid-template-columns:1fr;padding:18px 0}.sk{font-size:15px}}
+.mcards{display:none!important}
+@media (max-width:760px){.qlog{display:none}.mcards{display:grid!important}
+  .srow{gap:12px;padding:22px 0}.sl svg{width:34px;height:34px}.sl h3{font-size:18px}
+  .sr{gap:10px 8px}.sk{background:#fff;border:2px solid #1F2D3D33;border-radius:20px;padding:5px 12px;font-size:14.5px;line-height:1.2}
+  .sk::before{width:9px;height:9px}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
 
-<nav><div class="wrap navin">
-  <a href="#top" class="brand"><span class="g">~</span>/bhavadharani<span class="cur"></span></a>
-  <div class="links">
-    <a href="#about"><span>./</span>about</a><a href="#skills"><span>./</span>skills</a><a href="#projects"><span>./</span>projects</a><a href="#experience"><span>./</span>experience</a><a href="#contact"><span>./</span>contact</a>
-  </div>
-  <span class="kbd" id="openPal">⌘ K</span>
-</div></nav>
+<style>
+body>header{position:fixed;left:0;right:0;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--ink);padding-top:var(--top);transform:translateY(-110%);transition:transform .35s}
+body>header.show{transform:none}
+body>header .wrap{display:flex;align-items:center;gap:34px;height:74px}
+.logo{font-family:'Archivo Black';font-size:18px;white-space:nowrap}
+.trail{flex:1;position:relative;height:8px;background:#EDEFE3;border-radius:6px;border:2px solid var(--ink);margin:0 14px}
+.trail .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#86CC70;border-radius:6px;transition:width .45s}
+.trail a{position:absolute;top:-10px;width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;background:#fff;transform:translateX(-50%);transition:background .3s,transform .2s}
+.trail a:hover{transform:translateX(-50%) scale(1.25)}
+.trail a.on{background:var(--sun)}
+.trail a span{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.trail .me{position:absolute;left:0;top:-30px;width:22px;transform:translateX(-50%);transition:left .45s}
+.trail.walk .me{animation:hop .3s steps(2) 2}
+@keyframes hop{50%{transform:translate(-50%,-4px)}}
+@media (max-width:760px){
+  body>header .wrap{height:auto;padding:30px 28px 26px}
+  .logo{font-size:16px;width:100%;margin-left:-10px}
+  .trail{margin:0;height:6px}
+  .trail a{width:15px;height:15px;top:-6.5px}.trail a span{font-size:10.5px;top:15px}
+  .trail .me{width:18px;top:-25px}
+}
+.fab{position:fixed;z-index:40;right:16px;bottom:calc(16px + var(--bot));display:flex;align-items:center;gap:8px;background:var(--berry);color:#fff;border:3px solid var(--ink);border-radius:30px;padding:12px 18px;font-weight:800;box-shadow:0 5px 0 var(--ink);animation:bob 2.4s ease-in-out 1s 3;transition:transform .15s}
+.fab:hover{transform:translateY(-3px) rotate(-2deg)}
+.fab svg{width:18px;height:18px}
+@media (max-width:760px){.fab{padding:9px 14px;font-size:15px;right:12px}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+</style>
+<header><div class="wrap">
+  <nav class="trail" id="trail" aria-label="Sections"></nav>
+</div></header>
+<a class="fab" href="Bhavadharani_T_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a>
 
-<header class="wrap hero" id="top">
-  <div>
-    <span class="status reveal"><i></i>status: open_to_work · immediate_joiner</span>
-    <div class="prompt reveal"><span class="g">➜</span> <span class="c">~</span> whoami</div>
-    <h1 class="reveal">Bhavadharani T<span class="g">.</span></h1>
-    <div class="role reveal"><span class="m">&gt; </span><span class="tw" id="tw"></span></div>
-    <p class="lead reveal">A <b>Frontend-Focused Full Stack Developer</b> with <b>3.9 years</b> of shipping production web and mobile apps with <b>React, TypeScript and Node.js</b>, from Figma to go-live.</p>
-    <div class="trust reveal"><span class="trust-l">🎓 Built platforms for top institutes</span><span class="tpill">IIM Udaipur</span><span class="tpill">Manipal (MAHE)</span><span class="tpill">KJ Somaiya</span></div>
-    <div class="cta reveal">
-      <a href="#projects" class="btn pri">$ view --projects</a>
-      <a href="Bhavadharani_T_Resume.pdf" target="_blank" class="btn">resume.pdf ↓</a>
-      <a href="https://github.com/bhavadharanithangaraj" target="_blank" class="btn">github ↗</a>
-      <a href="https://www.linkedin.com/in/bhavadharani-thangraj" target="_blank" class="btn">linkedin ↗</a>
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero .wrap{width:100%;flex:1;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"i a" "m a";gap:0 52px;align-items:center;padding:calc(56px + var(--top)) 28px 250px;position:relative;z-index:3}
+.intro{grid-area:i;align-self:end}.more{grid-area:m;align-self:start}.ach{grid-area:a}
+.name{font-family:'Archivo Black';font-size:clamp(30px,6.4vw,56px);line-height:1;white-space:nowrap;margin:0 0 10px}
+.role{font-weight:800;font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role .live{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:0 10px;font-size:13px}
+.role .live i{width:9px;height:9px;border-radius:50%;background:#2FB45A;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2FB45A88}70%{box-shadow:0 0 0 8px #2FB45A00}100%{box-shadow:0 0 0 0 #2FB45A00}}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.stack span{background:#EAF4FF;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:1px 10px;font-size:13px;font-weight:800;transition:transform .15s,background .15s}
+.stack span:hover{transform:translateY(-2px) rotate(-2deg);background:var(--sun)}
+.rot{font-family:'Archivo Black';font-size:clamp(20px,2.3vw,28px);line-height:1.18;min-height:2.4em;margin:0 0 14px;color:#123B63}
+.rot .car{display:inline-block;width:3px;height:.9em;background:#123B63;margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.xcard{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;margin:0 0 18px;max-width:600px}
+.xtop{display:flex;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:10px;border-bottom:2px dashed #D7E1EA}
+.xtop .num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-family:'Archivo Black';font-size:22px;line-height:1;text-align:center}
+.xtop .num small{display:block;font-family:'DM Sans';font-weight:800;font-size:8.5px}
+.xtop .lvl{flex:1;min-width:0}.xtop b{display:block;font-size:16.5px;line-height:1.25;margin-bottom:5px}
+.lbar{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--muted)}
+.lbar i{flex:1;height:10px;border:2px solid var(--ink);border-radius:8px;background:#EEF3F7;overflow:hidden}
+.lbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,#86CC70,#2FB45A);animation:fillup 1.6s .6s ease-out forwards}
+.lbar strong{background:var(--berry);color:#fff;border:2px solid var(--ink);border-radius:20px;padding:0 8px;font-size:11px;opacity:0;transform:scale(.5);animation:pop .4s 2.2s cubic-bezier(.3,1.6,.6,1) forwards}
+@keyframes fillup{to{width:100%}}
+@keyframes pop{to{opacity:1;transform:none}}.xtop p{font-size:13.5px;color:var(--muted);font-weight:600}
+.xcard .stack{margin:0}
+.xp{display:inline-flex;align-items:center;gap:10px;background:#ffffffd9;border:2px solid var(--ink);border-radius:40px;padding:5px 16px 5px 5px;margin:0 0 18px}
+.xp .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-family:'Archivo Black';font-size:15px;line-height:1;text-align:center}
+.xp .num small{display:block;font-family:'DM Sans';font-weight:800;font-size:8px}
+.xp b{display:block;font-size:14.5px;line-height:1.25}
+.xp p{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ach h2{font-family:'DM Sans';font-weight:800;font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.ach h2 b{background:var(--ink);color:var(--sun);border-radius:20px;padding:1px 10px;font-size:13px;font-family:'DM Sans';font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;overflow:hidden;background:#fff;border:2px solid #C9D6E3;border-left:6px solid var(--c);border-radius:12px;padding:12px 14px 11px;color:var(--ink);box-shadow:0 3px 10px #1F2D3D14;transform:rotate(var(--r,0deg));transition:transform .2s,box-shadow .2s;opacity:0;animation:popin .45s cubic-bezier(.3,1.6,.6,1) forwards;animation-delay:var(--d)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px #1F2D3D22}
+.tile::after{display:none;content:'';position:absolute;top:-60%;left:-40%;width:40%;height:220%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(20deg);animation:shine 5s ease-in-out infinite;animation-delay:calc(var(--d) + 1s)}
+@keyframes shine{0%,80%{left:-40%}100%{left:140%}}
+@keyframes popin{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.tile b{display:block;font-family:'DM Sans';font-weight:800;font-size:16.5px;line-height:1.15;padding-right:26px}
+.tile span{display:block;line-height:1.3;margin-top:3px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.tile .star{position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.land{position:absolute;bottom:0;left:0;width:100%;height:250px}
+.birds{position:absolute;z-index:1;top:30px;right:12%;width:130px;fill:none;stroke:#1F2D3D;stroke-width:3;stroke-linecap:round;animation:glide 9s ease-in-out infinite}
+.birds path{animation:flap .7s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.birds .b2{animation-delay:.2s}.birds .b3{animation-delay:.4s}
+@keyframes flap{50%{transform:scaleY(.4)}}
+@keyframes glide{50%{transform:translate(-30px,8px)}}
+.cloud{position:absolute;z-index:0;background:#fff;border:3px solid #1F2D3D33;border-radius:30px;height:34px;animation:drift linear infinite}
+.cloud::before{content:'';position:absolute;left:24%;top:-20px;width:46%;height:38px;background:#fff;border:3px solid #1F2D3D33;border-bottom:0;border-radius:30px 30px 0 0}
+  .cloud.c-static{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.sun{position:absolute;right:5%;bottom:120px;width:92px;height:92px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);z-index:1;animation:spin 30s linear infinite}
+.sun::before{content:'';position:absolute;inset:-18px;border-radius:50%;border:4px dashed #F5A623}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kid{position:absolute;bottom:50px;left:46%;z-index:3;width:70px;cursor:pointer;border:0;background:none;padding:0;animation:stroll 14s ease-in-out infinite}
+.kid svg{display:block;width:100%}
+.kid.jump svg{animation:jump .5s}
+@keyframes jump{40%{transform:translateY(-30px)}}
+@keyframes stroll{0%,100%{transform:translateX(0)}50%{transform:translateX(180px)}}
+.bubble{position:absolute;bottom:92px;left:52px;background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:6px 14px;font-weight:800;font-size:16px;white-space:nowrap;box-shadow:0 4px 0 var(--ink);animation:wiggle 2.5s ease-in-out infinite}
+.bubble::after{content:'';position:absolute;left:10px;bottom:-12px;border:6px solid transparent;border-top:8px solid var(--ink);border-left:6px solid var(--ink)}
+.kid::before{content:'';position:absolute;left:50%;bottom:-6px;width:110px;height:26px;transform:translateX(-50%);border-radius:50%;border:3px dashed #FFC83D;animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{50%{transform:translateX(-50%) scale(1.15);opacity:.5}}
+.spark{position:absolute;width:12px;height:12px;background:#FFC83D;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+@keyframes wiggle{0%,90%,100%{transform:none}93%{transform:rotate(-6deg)}96%{transform:rotate(6deg)}}
+.down{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:800;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(-50%,4px)}}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"i" "a" "m";gap:10px;padding:calc(18px + var(--top)) 16px 112px}
+  .name{font-size:clamp(28px,8.4vw,34px);margin:0 0 4px}
+  .role{font-size:14.5px;margin:0 0 6px}.role .live{display:none}
+  .stack{gap:4px}.stack span{font-size:11px;padding:0 7px;border-width:1.5px}.stack .x{display:none}
+  .xcard{padding:8px 10px;margin:8px 0 0;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+  .xtop{gap:8px;padding-bottom:6px;margin-bottom:6px}
+  .xtop .num{width:42px;height:42px;font-size:16px}.xtop .num small{font-size:6.5px}
+  .xtop b{font-size:13px;margin-bottom:3px}.lbar{font-size:10px;gap:5px}.lbar i{height:8px}.lbar strong{font-size:9.5px;padding:0 6px}
+  .rot{font-size:16.5px;margin:0;min-height:2.4em}
+  .ach h2{font-size:14px;margin:0 0 6px}
+  .tiles{gap:7px}.tile{padding:7px 9px 6px;border-radius:10px;border-left-width:5px}
+  .tile b{font-size:13px;padding-right:16px}.tile span{font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile .star{width:7px;height:7px;right:7px;top:7px}
+  .xp{padding:4px 12px 4px 4px;gap:8px;margin:0 0 10px}
+  .xp .num{width:36px;height:36px;font-size:12.5px}.xp .num small{font-size:7px}
+  .xp b{font-size:12.5px}.xp p{font-size:11px}
+  .cta .btn{min-height:40px;padding:6px 14px;font-size:14.5px;box-shadow:0 4px 0 var(--ink)}
+  .land{height:105px}.sun{width:40px;height:40px;bottom:70px;right:7%;border-width:3px}.sun::before{inset:-8px;border-width:3px}
+  .kid{width:46px;bottom:20px;left:10%;animation:stroll2 18s ease-in-out infinite}
+  .kid::before{width:72px;height:18px}
+  .bubble{font-size:13px;bottom:60px;left:36px;padding:3px 10px;box-shadow:0 3px 0 var(--ink)}
+  .spark{width:9px;height:9px}
+  .down{display:none}
+  .birds{width:70px;top:14px;right:6%}
+}
+@keyframes stroll2{0%,100%{transform:translateX(0)}50%{transform:translateX(30vw)}}
+.nmrow{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.nmrow .name{margin:0}
+.ava{position:relative;flex:none;width:72px;height:72px}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid #1f2d3d;box-shadow:3px 3px 0 #1f2d3d;background:#fff}
+.ava i{position:absolute;right:2px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#3fbf6a;border:3px solid #fff}
+@media (max-width:600px){.nmrow{gap:12px}.ava{width:54px;height:54px}.ava i{width:13px;height:13px;border-width:2px}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.pills span{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.pills .p1{background:var(--sun)}
+.pills .p1 b{font-family:'Archivo Black';font-weight:400}
+.pills .p2{background:#fff}
+.pills .p2 em{font-style:normal;color:#2FB45A}
+.mini{margin:0 0 12px;font-size:14px;font-weight:700;color:#123B63;letter-spacing:.2px}
+</style>
+<section class="hero" id="start">
+  <svg class="birds" viewBox="0 0 120 50" aria-hidden="true"><path class="b1" d="M10 20 q8 -8 16 0 q8 -8 16 0"/><path class="b2" d="M58 10 q6 -6 12 0 q6 -6 12 0"/><path class="b3" d="M86 32 q5 -5 10 0 q5 -5 10 0"/></svg>
+  <div class="wrap">
+    <div class="intro">
+      <h1 class="name">Bhavadharani T</h1>
+      <p class="role">Frontend-focused full stack developer <span class="live"><i></i>Open to work</span></p>
+      <div class="pills"><span class="p1"><b>3+</b> years</span><span class="p2">Product Engineer <em>· promoted</em></span></div>
+      <p class="mini">React · TypeScript · Node.js · Salesforce LWC</p>
+      <p class="rot" aria-live="polite"><span id="rot"></span><i class="car"></i></p>
+    </div>
+    <div class="more">
+      <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn w" href="#contact">Say hi</a></div>
+    </div>
+    <div class="ach" aria-label="Products I've shipped">
+      <h2>Products I've shipped <b>5 live</b></h2>
+      <div class="tiles" id="tiles"></div>
     </div>
   </div>
-  <div class="reveal">
-    <div class="term">
-      <div class="bar"><i></i><i></i><i></i><span>bhavadharani@portfolio: ~</span></div>
-      <div class="tbody" id="tbody"></div>
-    </div>
-    <div class="chips"><span class="m mono" style="font-size:12px;align-self:center">quick run:</span><button class="chip-c pri" data-cmd="help">help</button><button class="chip-c" data-cmd="whoami">whoami</button><button class="chip-c" data-cmd="projects">projects</button><button class="chip-c" data-cmd="skills">skills</button><button class="chip-c" data-cmd="contact">contact</button><button class="chip-c" data-cmd="sudo hire-me">sudo hire-me</button></div>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="stats">
-    <div class="stat reveal"><b><em>3.9</em> yrs</b><span>// shipping real products</span></div>
-    <div class="stat reveal"><b><em>6+</em> apps</b><span>// client apps shipped</span></div>
-    <div class="stat reveal"><b><em>10+</em></b><span>// Manipal campuses live</span></div>
-    <div class="stat reveal"><b><em>2</em> stores</b><span>// App Store + Play Store</span></div>
-  </div>
-</div>
-
-<section class="wrap" id="about">
-  <div class="cmd"><b>$</b> cat about.ts</div>
-  <h2>About me</h2>
-  <p class="about-head reveal">I turn <span class="hl">Figma designs</span> into <span class="hl2">fast, pixel-perfect products</span> 🚀</p>
-  <div class="about">
-    <div class="reveal">
-      <div class="avatar"><img src="assets/bhavadharani.jpg" alt="Bhavadharani T"></div>
-      <div class="avatar-cap">📍 Coimbatore, India</div>
-    </div>
-    <div class="code reveal">
-      <div class="tabs"><span class="on">about.ts</span><span>stack.json</span><span>README.md</span></div>
-<pre><span class="l"><span class="p">const</span> <span class="c">bhavadharani</span> <span class="r">=</span> {</span><span class="l">  role: <span class="y">"Frontend-Focused Full Stack Developer"</span>,</span><span class="l">  experience: <span class="y">"3 years 9 months"</span>,</span><span class="l">  lastRole: <span class="y">"Product Engineer @ T2C (TSquaredC)"</span>,</span><span class="l">  trustedBy: [<span class="y">"IIM Udaipur"</span>, <span class="y">"Manipal (MAHE)"</span>, <span class="y">"KJ Somaiya"</span>], <span class="m">// live in production 🎓</span></span><span class="l">  frontend: [<span class="y">"React"</span>, <span class="y">"Next.js"</span>, <span class="y">"TypeScript"</span>, <span class="y">"Redux Toolkit"</span>, <span class="y">"Zustand"</span>],</span><span class="l">  backend: [<span class="y">"Node.js"</span>, <span class="y">"REST APIs"</span>, <span class="y">"PostgreSQL"</span>, <span class="y">"Python FastAPI"</span>],</span><span class="l">  quality: [<span class="y">"Jest"</span>, <span class="y">"React Testing Library"</span>, <span class="y">"Docker"</span>, <span class="y">"GitHub Actions"</span>],</span><span class="l">  loves: [<span class="y">"pixel-perfect UIs"</span>, <span class="y">"reusable components"</span>, <span class="y">"shipping on time"</span>],</span><span class="l">  openTo: [<span class="y">"Chennai"</span>, <span class="y">"Coimbatore"</span>, <span class="y">"Bengaluru"</span>],</span><span class="l">  availability: <span class="g">"immediate"</span>, <span class="m">// ready to join today</span></span><span class="l">};</span><span class="l"></span><span class="l"><span class="p">export default</span> <span class="c">bhavadharani</span>;</span></pre>
-    </div>
-  </div>
+  <svg class="land" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 125 Q 300 45 620 115 T 1440 95 V250 H0Z" fill="#B9E5A3" stroke="#1F2D3D" stroke-width="4"/>
+    <path d="M0 180 Q 400 125 760 180 T 1440 170 V250 H0Z" fill="#86CC70" stroke="#1F2D3D" stroke-width="4"/>
+    <path d="M100 250 C 300 200, 520 230, 760 205 S 1150 190, 1440 220" fill="none" stroke="#F3D58A" stroke-width="26"/>
+    <g stroke="#1F2D3D" stroke-width="4"><rect x="230" y="105" width="12" height="40" fill="#A86F3C"/><circle cx="236" cy="89" r="28" fill="#3F9B57"/><rect x="1060" y="95" width="12" height="44" fill="#A86F3C"/><circle cx="1066" cy="77" r="32" fill="#58B46A"/></g>
+  </svg>
+  <i class="sun" aria-hidden="true"></i>
+  <button class="kid" id="kid" aria-label="Say hi to the pixel me"><svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="6" height="2" fill="#1F2D3D"/><rect x="2" y="1" width="8" height="4" fill="#1F2D3D"/><rect x="3" y="3" width="6" height="4" fill="#F1C39B"/><rect x="7" y="4" width="1" height="1" fill="#1F2D3D"/><rect x="3" y="7" width="6" height="4" fill="#F2547D"/><rect x="9" y="5" width="1" height="4" fill="#F1C39B"/><rect x="4" y="11" width="1" height="3" fill="#1F2D3D"/><rect x="7" y="11" width="1" height="3" fill="#1F2D3D"/></svg><span class="bubble" id="bubble">Tap me!</span><i class="spark" style="left:-14px;top:-6px"></i><i class="spark" style="right:-12px;top:10px;animation-delay:.5s"></i><i class="spark" style="left:-8px;top:40%;animation-delay:1s"></i></button>
+  <a class="down" href="#work">Scroll to start the trail ↓</a>
 </section>
 
-<section class="wrap" id="skills">
-  <div class="cmd"><b>$</b> cat package.json | jq .skills</div>
-  <h2>Skills &amp; tools</h2>
-  <div class="sk-wrap">
-    <div class="sk-cat reveal"><h3><b>"frontend"</b>: // Frontend <em class="wk core">core</em></h3><div class="sk-grid"><div class="sk" style="--c:#61dafb"><img src="assets/icons/react.svg" alt="React" loading="lazy"><span>React</span></div><div class="sk" style="--c:#ffffff"><img src="assets/icons/nextjs.svg" alt="Next.js" loading="lazy" class="inv1"><span>Next.js</span><small>basics</small></div><div class="sk" style="--c:#3178c6"><img src="assets/icons/typescript.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div><div class="sk" style="--c:#f7df1e"><img src="assets/icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div><div class="sk" style="--c:#e34f26"><img src="assets/icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div><div class="sk" style="--c:#1572b6"><img src="assets/icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div><div class="sk" style="--c:#764abc"><img src="assets/icons/redux.svg" alt="Redux Toolkit" loading="lazy"><span>Redux Toolkit</span></div><div class="sk" style="--c:#a5764a"><img src="assets/icons/zustand.svg" alt="Zustand" loading="lazy"><span>Zustand</span></div><div class="sk" style="--c:#ca4245"><img src="assets/icons/reactrouter.svg" alt="React Router" loading="lazy"><span>React Router</span></div><div class="sk" style="--c:#007fff"><img src="assets/icons/materialui.svg" alt="Material UI" loading="lazy"><span>Material UI</span></div><div class="sk" style="--c:#3880ff"><img src="assets/icons/ionic.svg" alt="Ionic" loading="lazy"><span>Ionic</span></div><div class="sk" style="--c:#dd0031"><img src="assets/icons/angular.svg" alt="Angular" loading="lazy"><span>Angular</span><small>working knowledge</small></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"backend"</b>: // Backend &amp; Data <em class="wk">working knowledge</em></h3><div class="sk-grid"><div class="sk" style="--c:#5fa04e"><img src="assets/icons/nodejs.svg" alt="Node.js" loading="lazy"><span>Node.js</span><small>REST APIs</small></div><div class="sk" style="--c:#ffd43b"><img src="assets/icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div><div class="sk" style="--c:#009688"><img src="assets/icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div><div class="sk" style="--c:#4169e1"><img src="assets/icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div><div class="sk" style="--c:#cc2927"><img src="assets/icons/microsoftsqlserver.svg" alt="SQL Server" loading="lazy"><span>SQL Server</span></div><div class="sk" style="--c:#ffca28"><img src="assets/icons/firebase.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div><div class="sk" style="--c:#00a1e0"><img src="assets/icons/salesforce.svg" alt="Salesforce LWC" loading="lazy"><span>Salesforce LWC</span></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"quality"</b>: // Testing &amp; DevOps</h3><div class="sk-grid"><div class="sk" style="--c:#c21325"><img src="assets/icons/jest.svg" alt="Jest" loading="lazy"><span>Jest</span></div><div class="sk" style="--c:#6e9f18"><img src="assets/icons/vitest.svg" alt="Vitest" loading="lazy"><span>Vitest</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🐙</div><span>React Testing Library</span></div><div class="sk" style="--c:#2496ed"><img src="assets/icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div><div class="sk" style="--c:#2088ff"><img src="assets/icons/githubactions.svg" alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div><div class="sk" style="--c:#f05032"><img src="assets/icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div><div class="sk" style="--c:#e6edf3"><img src="assets/icons/github.svg" alt="GitHub" loading="lazy" class="inv"><span>GitHub</span></div><div class="sk" style="--c:#ff9900"><img src="assets/icons/amazonwebservices.svg" alt="AWS" loading="lazy" class="inv"><span>AWS</span><small>exposure</small></div></div></div>
-    <div class="sk-cat reveal"><h3><b>"tools"</b>: // Tools &amp; AI</h3><div class="sk-grid"><div class="sk" style="--c:#a259ff"><img src="assets/icons/figma.svg" alt="Figma" loading="lazy"><span>Figma</span></div><div class="sk" style="--c:#007acc"><img src="assets/icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div><div class="sk" style="--c:#ff6c37"><img src="assets/icons/postman.svg" alt="Postman" loading="lazy"><span>Postman</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">✨</div><span>LLM APIs (Gemini)</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🧠</div><span>Prompt Engineering</span></div><div class="sk" style="--c:#d2a8ff"><div class="ico">🤖</div><span>Claude &amp; Copilot</span></div></div></div>
-  </div>
-</section>
+<style>
+.badges{background:var(--deep);color:#fff}
+.badges .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:26px 28px}
+.bd{display:flex;gap:12px;align-items:center}
+.bd i{width:56px;height:56px;flex:none;border-radius:50%;background:var(--sun);border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-family:'Archivo Black';color:var(--ink);font-size:16px;transition:transform .3s}
+.bd:hover i{transform:rotate(-12deg) scale(1.1)}
+.bd b{display:block;font-size:19px;line-height:1.15}.bd span{font-size:14px;color:#D4EBD3}
+.wave{display:block;width:100%;height:46px}
+@media (max-width:760px){.badges .wrap{grid-template-columns:1fr 1fr;padding:20px 18px;gap:16px}.bd i{width:44px;height:44px;font-size:13px}.bd b{font-size:15px}.bd span{font-size:12.5px}}
+.band{padding:56px 0 64px}
+.sh{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-bottom:26px}
+.post{position:relative;background:var(--wood);color:#fff;font-family:'Archivo Black';font-size:26px;padding:4px 18px;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--ink);transform:rotate(-2deg)}
+.sh p{font-weight:700;color:var(--muted)}
+@media (max-width:640px){.post{font-size:22px}.band{padding:44px 0 52px}}
+</style>
+<div class="badges"><div class="wrap" id="badges">
+  <div class="bd"><i data-n="3.3">3.3</i><div><b>Years shipping</b><span>React + TypeScript</span></div></div>
 
-<section class="wrap" id="projects">
-  <div class="cmd"><b>$</b> ls ~/projects --sort=impact</div>
-  <h2>Things I've shipped</h2>
 
-  <div class="psub"><span class="g">./</span>work <span class="m">— shipped at T2C (TSquaredC)</span></div>
-  <div class="wgrid">
-      <article class="wp reveal">
-        <div class="cover cv-iim"><span class="cv-emo">🎓</span><span class="cv-k">IIM Udaipur</span><span class="badge live cv-b">● live</span></div>
-        <div class="pbody"><h3>IIM Udaipur — Admissions Portal &amp; Websites</h3><p>Built the One-Year MBA application portal in React with reusable components and validated multi-step forms, plus responsive MBA program websites. Took it from UAT to go-live.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#f1e05a">JavaScript</span><span style="--d:#00a1e0">Salesforce LWC</span></div></div>
-      </article>
 
-      <article class="wp reveal">
-        <div class="cover cv-mahe"><span class="cv-emo">🏛️</span><span class="cv-k">Manipal (MAHE)</span><span class="badge live cv-b">● 10+ campuses</span></div>
-        <div class="pbody"><h3>Manipal — Admissions Portal &amp; Websites</h3><p>Built application flows for the admissions portal live across <b>10+ Manipal campuses</b>, and MAHE websites with standalone HTML application forms.</p><div class="langs"><span style="--d:#00a1e0">Salesforce LWC</span><span style="--d:#1797c0">Apex</span><span style="--d:#e34f26">HTML/CSS</span></div></div>
-      </article>
 
-      <article class="wp reveal">
-        <div class="cover cv-realm"><span class="cv-emo">🏠</span><span class="cv-k">Realm</span><span class="badge live cv-b">● app stores</span></div>
-        <div class="pbody"><h3>Realm — Real Estate App</h3><p>One React codebase shipped as web, iOS and Android apps with an admin dashboard. <b>Live on the App Store &amp; Play Store.</b></p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3880ff">Ionic</span><span style="--d:#3178c6">TypeScript</span></div></div>
-      </article>
-
-      <article class="wp reveal">
-        <div class="cover cv-bam"><span class="cv-emo">🎬</span><span class="cv-k">BAM</span><span class="badge live cv-b">● client product</span></div>
-        <div class="pbody"><h3>BAM — Cinema Networking Platform</h3><p>A LinkedIn-style platform for cinema professionals. Built an Instagram-style video feed (HTML5 Video, Video.js) on a shared component library, with Jest tests.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#3178c6">TypeScript</span><span style="--d:#764abc">Zustand</span><span style="--d:#e2a33b">Video.js</span></div></div>
-      </article>
-
-  </div>
-
-  <div class="psub" style="margin-top:44px"><span class="g">./</span>personal <span class="m">— side projects, click to open the live demo</span></div>
-  <div class="sgrid">
-      <article class="sp reveal">
-        <a class="thumb" href="https://plano-app.onrender.com" target="_blank" rel="noopener">
-          <div class="tbar"><i></i><i></i><i></i><span>plano-app.onrender.com</span></div>
-          <div class="timg"><img src="assets/projects/plano.jpg" alt="Plano — AI Task Planner screenshot" loading="lazy"><div class="tov"><span>Open live demo ↗</span></div></div>
-        </a>
-        <div class="pbody"><h3>Plano — AI Task Planner</h3><p>An AI agent that plans, creates and updates your tasks through tool calling, with retries and model fallback.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div><div class="plinks"><a href="https://plano-app.onrender.com" target="_blank">live ↗</a></div></div>
-      </article>
-
-      <article class="sp reveal">
-        <a class="thumb" href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank" rel="noopener">
-          <div class="tbar"><i></i><i></i><i></i><span>hirelens · github.io</span></div>
-          <div class="timg"><div class="cover cv-hl"><span class="cv-emo">🔍</span><span class="cv-k">AI match report</span></div><div class="tov"><span>Open live demo ↗</span></div></div>
-        </a>
-        <div class="pbody"><h3>HireLens — Resume Matcher</h3><p>Drop in a resume and a JD, get an AI match report from a prompt-engineered LLM pipeline.</p><div class="langs"><span style="--d:#61dafb">React</span><span style="--d:#009688">FastAPI</span><span style="--d:#8e75ff">Gemini</span></div><div class="plinks"><a href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank">live ↗</a></div></div>
-      </article>
-
-      <article class="sp reveal">
-        <a class="thumb" href="https://taskflow-api-gamma.vercel.app" target="_blank" rel="noopener">
-          <div class="tbar"><i></i><i></i><i></i><span>taskflow · vercel.app</span></div>
-          <div class="timg"><img src="assets/projects/taskflow.jpg" alt="TaskFlow — Task Manager screenshot" loading="lazy"><div class="tov"><span>Open live demo ↗</span></div></div>
-        </a>
-        <div class="pbody"><h3>TaskFlow — Task Manager</h3><p>A secure REST API with JWT + bcrypt, validation, parameterized SQL, 14 API tests, Docker and CI, with a React UI.</p><div class="langs"><span style="--d:#3fb950">Node.js</span><span style="--d:#336791">PostgreSQL</span><span style="--d:#61dafb">React</span></div><div class="plinks"><a href="https://taskflow-api-gamma.vercel.app" target="_blank">live ↗</a><a href="https://github.com/bhavadharanithangaraj/taskflow-api" target="_blank">code ↗</a></div></div>
-      </article>
-
-  </div>
-</section>
-
-<section class="wrap" id="experience">
-  <div class="cmd"><b>$</b> git log --graph career</div>
-  <h2>Experience</h2>
-  <div class="log reveal">
-    <div class="commit head">
-      <div class="node"></div>
-      <div>
-        <div class="chead"><span class="hash">a3f9c21</span><span class="ref">(HEAD → product-engineer)</span><span class="ctitle">Product Engineer @ T2C (TSquaredC)</span><span class="cdate">Apr 2023 – Jun 2026</span></div>
-        <ul>
-          <li>Built and shipped 6+ client apps in React and TypeScript, from Figma designs to production.</li>
-          <li>Built shared component libraries; managed state with Redux Toolkit and Zustand.</li>
-          <li>Made apps faster with code splitting, lazy loading and memoization; wrote Jest and RTL tests.</li>
-          <li>Fixed live issues in UAT and late-night go-live calls so launches shipped on time; mentored teammates.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="commit">
-      <div class="node"></div>
-      <div>
-        <div class="chead"><span class="hash">7b1e0d4</span><span class="ref">(intern)</span><span class="ctitle">Frontend Developer Intern @ Cornerstohn Solutions</span><span class="cdate">Sep 2022 – Mar 2023</span></div>
-        <ul><li>Built responsive web pages with HTML5, CSS3 and JavaScript, working with code reviews.</li></ul>
-      </div>
-    </div>
-    <div class="commit">
-      <div class="node"></div>
-      <div>
-        <div class="chead"><span class="hash">1c0ffee</span><span class="ref">(init)</span><span class="ctitle">B.Sc. Information Technology — Sri Ramakrishna College</span><span class="cdate">2019 – 2022</span></div>
-        <ul><li>GPA 8.5 / 10 · freeCodeCamp: JavaScript Algorithms &amp; Data Structures, Front End Libraries</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="contact">
-  <div class="cmd"><b>$</b> ./contact.sh</div>
-  <div class="contact reveal">
-    <h2>Let's build something <span class="g">great</span>.</h2>
-    <p>Open to Frontend / Full Stack roles in Chennai, Coimbatore and Bengaluru. I can join immediately.</p>
-    <div class="cta" style="justify-content:center;margin-top:0">
-      <a href="mailto:bhavadharani0757@gmail.com" class="btn pri">bhavadharani0757@gmail.com</a>
-      <a href="tel:+918248170782" class="btn">+91 82481 70782</a>
-      <a href="https://www.linkedin.com/in/bhavadharani-thangraj" target="_blank" class="btn">linkedin ↗</a>
-      <a href="Bhavadharani_T_Resume.pdf" target="_blank" class="btn">resume.pdf ↓</a>
-    </div>
-  </div>
-</section>
-
-<div class="sbar">
-  <span>⎇ main</span><span>✓ 0 errors</span><span class="hide">React · TypeScript · Node.js</span>
-  <div class="rt"><span class="hide">UTF-8</span><span>● open_to_work</span></div>
-</div>
-
-<div class="pal-bg" id="pal"><div class="pal">
-  <input id="palIn" placeholder="> jump to…" autocomplete="off">
-  <div id="palList"></div>
+  <div class="bd"><i data-n="10" data-s="+">10+</i><div><b>Campuses</b><span>on my Manipal portal</span></div></div>
+  <div class="bd"><i>↑</i><div><b>Promoted</b><span>Junior → Product Engineer</span></div></div>
+  <div class="bd"><i data-n="6" data-s="+">6+</i><div><b>Client products</b><span>delivered end to end</span></div></div>
 </div></div>
 
+<style>
+#about{background:#fff;padding:64px 0 60px;position:relative;overflow:hidden}
+.ab{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:center}
+.pol{position:relative;justify-self:center;background:#fff;border:3px solid var(--ink);border-radius:6px;padding:14px 14px 50px;box-shadow:0 8px 0 var(--ink);transform:rotate(-4deg);transition:transform .35s cubic-bezier(.3,1.5,.6,1);width:280px;cursor:pointer}
+.pol:hover,.pol:focus-visible,.pol.on{transform:rotate(0deg) translateY(-6px) scale(1.03)}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink);border-radius:3px;background:#EAF4FF}
+.pol figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Archivo Black';font-size:17px}
+.pol .tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(3deg);background:repeating-linear-gradient(45deg,#FFD6E0 0 10px,#FFC2D1 10px 20px);border:2px solid #1F2D3D33;opacity:.95}
+.pol .say{position:absolute;top:18px;right:-62px;background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:5px 12px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--ink);transform:rotate(6deg);animation:wiggle 3s ease-in-out infinite;white-space:nowrap}
+.pol .heart{position:absolute;bottom:58px;left:-16px;width:30px;height:30px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.ab h2{font-family:'Archivo Black';font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 14px}
+.ab p{font-size:17.5px;max-width:58ch;margin:0 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:2px solid var(--ink);border-radius:20px;padding:3px 12px;font-weight:800;font-size:14px;transition:transform .15s}
+.facts span:hover{transform:translateY(-2px) rotate(-2deg)}
+.facts i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+@media (max-width:820px){.ab{grid-template-columns:1fr;gap:34px}.pol{width:230px;padding:11px 11px 44px}.pol .say{right:-30px;font-size:13px}.ab p{font-size:16px}#about{padding:48px 0 44px}}
+</style>
+<section id="about"><div class="wrap ab">
+  <figure class="pol" tabindex="0" aria-label="Photo of Bhavadharani">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="assets/me.jpg" alt="Bhavadharani T smiling, wearing glasses" width="520" height="520" loading="lazy">
+    <figcaption>That's me!</figcaption>
+    <span class="say">Hi, I'm Bhavadharani!</span>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="#F2547D" stroke="#1F2D3D" stroke-width="2"/></svg>
+  </figure>
+  <div class="reveal">
+    <div class="sh" style="margin-bottom:16px"><h2 class="post" style="margin:0">About me</h2></div>
+    <h2>A frontend dev who cares how things look and feel.</h2>
+    <p>I'm a frontend-focused full stack developer from Coimbatore. I love turning Figma designs into smooth, friendly UIs that real people use, like the admission portals students use to apply to IIM Udaipur, FLAME University and Manipal.</p>
+    <p>At T2C I grew from Junior Engineer to Product Engineer, owning features from design to go-live. These days I'm building full-stack and AI projects with Node.js and Python, and I use Claude Code and Copilot every day.</p>
+    <div class="facts"><span><i style="background:#6C8EEF"></i>Based in Coimbatore</span><span><i style="background:#4CBFA0"></i>Immediate joiner</span><span><i style="background:#F5A35C"></i>Open to relocate</span><span><i style="background:#F07A8E"></i>Tamil + English</span></div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--yel)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;align-items:start}
+.qc{grid-column:span 2;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);overflow:hidden;transform:rotate(var(--r));transition:transform .2s,box-shadow .2s}
+.qc:hover{transform:rotate(0deg) translateY(-5px) scale(1.02);box-shadow:0 11px 0 var(--ink);z-index:2}
+.qc.big{grid-column:span 3}
+.qc .pin{position:absolute;left:50%;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--berry);border:3px solid var(--ink);transform:translateX(-50%)}
+.qc{position:relative}
+.qc .qh{padding:16px 18px 14px;color:#fff;position:relative}
+.qc .stamp{white-space:nowrap;flex:none}
+.qc:not(.big) h3{font-size:22px}
+.qc .qh .qt{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.qc .qh small{display:block;font-weight:700;font-size:14.5px;margin-top:4px;opacity:.95}
+.qc .stamp{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:0 9px;font-size:12px;transform:rotate(3deg)}
+.qc h3{font-family:'Archivo Black';font-weight:400;font-size:26px;line-height:1.1;margin:0;text-shadow:2px 2px 0 #1F2D3D55}
+.qc .bd2{padding:14px 18px 16px}
+.qc p{font-size:15px;margin:0 0 8px}
+.checks{list-style:none;padding:0;margin:0 0 12px}
+.checks li{display:flex;gap:9px;margin:5px 0;font-size:14.5px}
+.checks li::before{content:'';flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;border:2px solid var(--ink);background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='%231F2D3D' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12.5px;font-weight:700;border:2px solid var(--ink);border-radius:20px;padding:1px 9px;background:#fff}
+@media (max-width:980px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.qc,.qc.big{grid-column:span 1}}
+@media (max-width:640px){.board{grid-template-columns:1fr;gap:20px}.qc h3{font-size:22px}}
+</style>
+<section id="work" class="band"><div class="wrap">
+  <div class="sh reveal"><h2 class="post">Work</h2><p>My quest log at T2C: every project that went live</p></div>
+  <div class="qlog" id="board"></div>
+  <div class="board mcards" id="boardm"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--mint)"><path d="M0 0 H1440 V18 Q 1080 46 720 22 T 0 22Z" fill="#FFF1C9"/></svg>
+
+<style>
+#projects{background:var(--mint)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.flip{perspective:1000px}
+.flip .in{position:relative;display:grid;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.flip:hover .face{box-shadow:0 10px 0 var(--ink)}
+.back{transform:rotateY(180deg);padding:20px}
+.art{height:116px;position:relative;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;padding:12px 16px;overflow:hidden}
+.art::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#ffffff55 2px,transparent 2px);background-size:16px 16px}
+.art .big{position:absolute;right:12px;top:2px;font-family:'Archivo Black';font-size:84px;line-height:1;color:#ffffff4d;transition:transform .4s}
+.flip:hover .art .big{transform:rotate(-10deg) scale(1.1)}
+.art .kind{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:0 10px;font-size:13px;font-weight:800}
+.art .livebadge{position:absolute;left:16px;top:12px;display:flex;gap:6px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:800}
+.art .livebadge i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:pulse 1.6s infinite}
+.fbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fbody h3{font-family:'Archivo Black';font-size:22px}
+.fbody p{font-size:15.5px}
+.facts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:4px}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;border:3px solid var(--ink);background:var(--sun);font-weight:800;box-shadow:0 4px 0 var(--ink);font-size:14.5px;transition:transform .12s}
+.go:hover{transform:translateY(-2px)}
+.go.w{background:#fff}
+.back h3{font-family:'Archivo Black';font-size:20px;margin:0 0 10px}
+.back .note{background:var(--mint);border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.back .note b{display:block;font-size:13px}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+  <div class="sh reveal"><h2 class="post">Projects</h2><p>Side quests I built on my own. Pick one to look inside.</p></div>
+  <div class="psel reveal" id="cards"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--lilac)"><path d="M0 0 H1440 V22 Q 1080 0 720 24 T 0 18Z" fill="#DDF5E4"/></svg>
+
+<style>
+#skills{background:var(--lilac)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 20px;font-size:14px;font-weight:700;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;border:2px solid var(--ink)}
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pack{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);overflow:hidden;transition:transform .2s}
+.pack:hover{transform:translateY(-4px)}
+.pack .ph{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:3px solid var(--ink);color:#fff}
+.pack .ph svg{width:30px;height:30px;flex:none;background:#fff;border:2px solid var(--ink);border-radius:9px;padding:4px}
+.pack h3{font-family:'Archivo Black';font-weight:400;font-size:18px;line-height:1.1}
+.pack .ph small{display:block;font-weight:700;font-size:12.5px;opacity:.95}
+.pack .slots{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px}
+.slot{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px;transition:transform .15s,background .15s}
+.slot:hover{transform:translateY(-2px) rotate(-2deg);background:var(--yel)}
+.slot i{width:11px;height:11px;border-radius:3px;border:2px solid var(--ink);flex:none}
+.slot.work i{background:#3A86FF}.slot.proj i{background:var(--sun)}.slot.learn i{background:var(--berry)}
+.slot.learn{border-style:dashed}
+.path{margin-top:60px}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stops::before{content:'';position:absolute;left:8%;right:8%;top:30px;height:6px;background:repeating-linear-gradient(90deg,var(--wood) 0 14px,transparent 14px 24px)}
+.stop{position:relative;text-align:center}
+.stop i{position:relative;width:62px;height:62px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font-style:normal;font-family:'Archivo Black';font-size:14px;box-shadow:0 4px 0 var(--ink)}
+.stop.now i{background:var(--sun)}
+.stop.now i::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--berry);animation:ring 1.8s infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+.stop small{font-weight:800;color:var(--deep)}.stop h3{font-size:18px;line-height:1.25;margin:2px 0 6px}.stop p{font-size:14.5px;color:var(--muted)}
+.stop .promo{display:inline-block;background:var(--berry);color:#fff;border:2px solid var(--ink);border-radius:20px;padding:0 9px;font-size:12px;font-weight:800;margin-bottom:4px}
+@media (max-width:980px){.inv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.inv{grid-template-columns:1fr}.stops{grid-template-columns:1fr;gap:6px}.stops::before{left:30px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:repeating-linear-gradient(var(--wood) 0 14px,transparent 14px 24px)}
+  .stop{display:grid;grid-template-columns:62px 1fr;gap:14px;text-align:left;padding-bottom:16px}.stop i{margin:0}}
+</style>
+<section id="skills" class="band"><div class="wrap">
+  <div class="sh reveal"><h2 class="post">Skills</h2><p>What I use, sorted by area</p></div>
+  <div class="legend reveal"><span><i style="background:#3A86FF"></i>Used daily at T2C</span><span><i style="background:#FFC83D"></i>Built with in projects</span><span><i style="background:#F2547D"></i>Learning now</span></div>
+  <div class="shelf" id="inv"></div>
+  <div class="path">
+    <div class="sh reveal"><h2 class="post">Journey</h2><p>From intern to product engineer</p></div>
+    <div class="stops">
+      <div class="stop reveal"><i>2022</i><div><small>Sep 2022 – Mar 2023</small><h3>Frontend Intern, Cornerstohn Solutions</h3><p>HTML, CSS and JavaScript, plus my first code reviews.</p></div></div>
+      <div class="stop reveal"><i>2023</i><div><small>Apr 2023</small><h3>Junior Engineer, T2C</h3><p>React portals, Salesforce LWC, UAT fixes and first go-lives.</p></div></div>
+      <div class="stop reveal now"><i>2026</i><div><span class="promo">Promoted</span><br><small>to Jun 2026</small><h3>Product Engineer, T2C</h3><p>Owned products end to end, production support and mentoring.</p></div></div>
+      <div class="stop reveal"><i>B.Sc</i><div><small>2019 – 2022</small><h3>B.Sc. IT, Sri Ramakrishna College</h3><p>Graduated with a GPA of 8.5.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--sky);position:relative;overflow:hidden}
+.contact .wrap{padding:64px 28px 190px;position:relative;z-index:2;text-align:center}
+.contact h2{font-family:'Archivo Black';font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 10px}
+.contact p{margin:0 auto 22px;max-width:36em;font-size:18px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.contact .mail{margin-top:18px;font-weight:700}
+.contact .land{height:160px}
+.flag{position:absolute;z-index:2;bottom:70px;left:50%;width:70px;transform:translateX(-50%)}
+.flag .cloth{transform-origin:8px 8px;transition:transform .8s cubic-bezier(.3,1.6,.6,1);transform:scaleX(0)}
+.contact.in .flag .cloth{transform:none}
+footer{background:var(--deep);color:#D4EBD3;text-align:center;font-size:14px;padding:16px 16px calc(80px + var(--bot))}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>You reached the end of the trail!</h2>
+    <p>I'm looking for frontend or full stack roles where I can own features end to end. I can join right away.</p>
+    <div class="row">
+      <a class="btn" href="mailto:bhavadharani0757@gmail.com">Email me</a>
+      <a class="btn w" href="https://www.linkedin.com/in/bhavadharani-thangraj" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn w" href="https://github.com/bhavadharanithangaraj" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="mail">bhavadharani0757@gmail.com</p>
+  </div>
+  <svg class="flag" viewBox="0 0 70 90" aria-hidden="true"><rect x="3" y="4" width="5" height="84" fill="#A86F3C" stroke="#1F2D3D" stroke-width="3"/><path class="cloth" d="M8 8 h50 l-10 14 l10 14 h-50z" fill="#F2547D" stroke="#1F2D3D" stroke-width="3"/></svg>
+  <svg class="land" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 75 Q 360 15 720 75 T 1440 65 V160 H0Z" fill="#B9E5A3" stroke="#1F2D3D" stroke-width="4"/>
+    <path d="M0 118 Q 400 88 760 118 T 1440 112 V160 H0Z" fill="#86CC70" stroke="#1F2D3D" stroke-width="4"/>
+  </svg>
+</section>
+<footer>© 2026 Bhavadharani T</footer>
+
 <script>
-/* typewriter */
-const roles=["Frontend-Focused Full Stack Developer","React · TypeScript · Node.js","I turn Figma into pixel-perfect UIs","Shipping on time, even at 2 AM go-lives 🌙"];
-let ri=0,ci=0,del=false;const tw=document.getElementById('tw');
-(function type(){const t=roles[ri];tw.textContent=t.slice(0,ci);
-  if(!del&&ci<t.length){ci++;setTimeout(type,55)}else if(!del){del=true;setTimeout(type,1700)}
-  else if(ci>0){ci--;setTimeout(type,25)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}})();
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tag=t=>`<span>${t}</span>`;
 
-/* terminal */
-const tb=document.getElementById('tbody');
-const P='<span class="g">bhavadharani@portfolio</span>:<span class="c">~</span>$ ';
-const L='https://www.linkedin.com/in/bhavadharani-thangraj',G='https://github.com/bhavadharanithangaraj';
-const cmds={
- help:()=>`Available commands:
-  <span class="g">whoami</span>      who I am
-  <span class="g">skills</span>      my tech stack
-  <span class="g">projects</span>    things I've shipped
-  <span class="g">experience</span>  where I've worked
-  <span class="g">contact</span>     get in touch
-  <span class="g">resume</span>      download my resume
-  <span class="g">clear</span>       clear the terminal`,
- whoami:()=>`<span class="o">Bhavadharani T</span> — Frontend-Focused Full Stack Developer
-3.9 years shipping React + TypeScript products · Coimbatore, India
-status: <span class="g">open_to_work</span> · availability: <span class="g">immediate</span>`,
- skills:()=>`<span class="p">frontend</span>  React, TypeScript, JavaScript, Redux Toolkit, Zustand, Ionic
-<span class="p">backend </span>  Node.js, REST APIs, PostgreSQL, SQL Server, Python FastAPI
-<span class="p">quality </span>  Jest, React Testing Library, Docker, GitHub Actions
-<span class="p">design  </span>  Figma, responsive UI, accessibility (ARIA)`,
- projects:()=>`<span class="c">work/</span>
-  iim-udaipur-portal   React admissions portal         <span class="g">● prod</span>
-  manipal-portal       live across 10+ campuses        <span class="g">● prod</span>
-  realm-app            React + Ionic, both app stores  <span class="g">● live</span>
-  bam-cinema           video feed for cinema pros
-<span class="c">side/</span>
-  plano                AI agent task planner           <a href="https://plano-app.onrender.com" target="_blank">demo</a>
-  hirelens             GenAI resume matcher            <a href="https://bhavadharanithangaraj.github.io/hirelens/" target="_blank">demo</a>
-  taskflow-api         Node.js + PostgreSQL + JWT      <a href="${G}/taskflow-api" target="_blank">code</a>`,
- experience:()=>`<span class="y">a3f9c21</span> Product Engineer @ T2C (TSquaredC)       Apr 2023 – Jun 2026
-<span class="y">7b1e0d4</span> Frontend Dev Intern @ Cornerstohn         Sep 2022 – Mar 2023`,
- contact:()=>`email     <a href="mailto:bhavadharani0757@gmail.com">bhavadharani0757@gmail.com</a>
-phone     +91 82481 70782
-linkedin  <a href="${L}" target="_blank">linkedin.com/in/bhavadharani-thangraj</a>
-github    <a href="${G}" target="_blank">github.com/bhavadharanithangaraj</a>`,
- resume:()=>{window.open('Bhavadharani_T_Resume.pdf','_blank');return 'Opening resume.pdf… 📄'},
- 'sudo hire-me':()=>`[sudo] password for recruiter: ********
-<span class="g">✔ Access granted.</span> Great choice! 🎉
-Reach me at <a href="mailto:bhavadharani0757@gmail.com">bhavadharani0757@gmail.com</a> · I can join immediately.`,
- ls:()=>`about.ts  projects/  experience.log  resume.pdf  contact.sh`,
-};
-function out(html){const d=document.createElement('div');d.className='line';d.innerHTML=html;tb.insertBefore(d,inrow);tb.scrollTop=tb.scrollHeight}
-const inrow=document.createElement('div');inrow.className='inrow';
-inrow.innerHTML=P+'<span id="typed"></span><span class="cur"></span><span class="ghost" id="ghost">help</span><input id="tin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="terminal input">';
-tb.appendChild(inrow);const tin=inrow.querySelector('input'),typed=document.getElementById('typed'),ghost=document.getElementById('ghost');
-let used=false;
-function sync(){typed.textContent=tin.value;ghost.style.display=(!used&&!tin.value)?'inline':'none'}
-const hist=[];let hi=0;
-function run(c){c=c.trim();out(P+c.replace(/</g,'&lt;'));used=true;if(!c){sync();return}hist.push(c);hi=hist.length;
-  if(c==='clear'){tb.querySelectorAll('.line').forEach(e=>e.remove());sync();return}
-  const f=cmds[c.toLowerCase()];out(f?f():`command not found: ${c.replace(/</g,'&lt;')} — try <span class="g">help</span>`);sync()}
-tin.addEventListener('input',sync);
-tin.addEventListener('keydown',e=>{if(e.key==='Enter'){run(tin.value);tin.value='';sync()}
-  else if(e.key==='ArrowUp'&&hi>0){tin.value=hist[--hi];sync()}else if(e.key==='ArrowDown'&&hi<hist.length){tin.value=hist[++hi]||'';sync()}
-  else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(cmds).find(k=>k.startsWith(tin.value||'h'));if(m){tin.value=m;sync()}}});
-tb.addEventListener('click',()=>tin.focus({preventScroll:true}));
-document.querySelectorAll('.chip-c').forEach(b=>b.addEventListener('click',()=>{run(b.dataset.cmd);tin.focus({preventScroll:true})}));
-/* welcome: headline only */
-out(`<div class="welcome"><span class="o" style="font-size:15px;font-weight:700">Bhavadharani T</span>
-<b>Frontend-Focused Full Stack Developer</b>
-<span class="m">React · TypeScript · Node.js · 3.9 yrs shipping real products</span>
-<span class="m">📍 Coimbatore, India · </span><span class="g">⚡ immediate joiner</span>
+const star0='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFC83D" stroke="#1F2D3D" stroke-width="2"/></svg>';
+const star='<i class="star" aria-hidden="true"></i>';
+const tiles=[['IIM Udaipur','Portal + MBA sites','#6C8EEF','0deg'],['Manipal (MAHE)','Live on 10+ campuses','#F5A35C','0deg'],['FLAME University','Owned end to end','#F07A8E','0deg'],['KJ Somaiya','Forms + dashboards','#A98BEF','0deg'],['Realm','Live on App Store + Play Store','#4CBFA0','0deg']];
+document.getElementById('tiles').innerHTML=tiles.map(([n,s,c,r],k)=>`<div class="tile${k===4?' wide':''}" style="--c:${c};--r:${r};--d:${.15+k*.12}s"><b>${n}</b><span>${s}</span>${star}</div>`).join('');
 
-👋 This terminal is <span class="g">interactive</span>, go ahead and type.
-<span class="y">→</span> Type <span class="g" style="font-weight:700">help</span> and press <span class="c">Enter</span> to explore</div>`);
-sync();
+const lines=['I build portals students use to apply to top universities.','I turn Figma designs into fast, live React apps.','I take features from first sketch to go-live.','I build UIs that work on every screen.','I ship one codebase to web, iOS and Android.'];
+const rot=document.getElementById('rot');
+if(reduce){rot.textContent=lines[0]}else{let li=0,ch=0,del=false;const tick=()=>{const L=lines[li];if(!del){ch++;rot.textContent=L.slice(0,ch);if(ch===L.length){del=true;return setTimeout(tick,2200)}}else{ch-=2;rot.textContent=L.slice(0,Math.max(ch,0));if(ch<=0){del=false;li=(li+1)%lines.length}}setTimeout(tick,del?18:38)};tick()}
 
-/* command palette */
-const pal=document.getElementById('pal'),palIn=document.getElementById('palIn'),palList=document.getElementById('palList');
-const items=[['about','#about'],['skills','#skills'],['projects','#projects'],['experience','#experience'],['contact','#contact'],['resume.pdf','Bhavadharani_T_Resume.pdf'],['github',G],['linkedin',L]];
-let sel=0;
-function render(){const q=palIn.value.toLowerCase();const f=items.filter(i=>i[0].includes(q));sel=Math.min(sel,Math.max(f.length-1,0));
-  palList.innerHTML=f.map((i,n)=>`<a href="${i[1]}" class="${n===sel?'sel':''}" ${i[1].startsWith('http')||i[1].endsWith('.pdf')?'target="_blank"':''}><span>&gt; ${i[0]}</span><span>↵</span></a>`).join('');return f}
-function openPal(){pal.classList.add('on');palIn.value='';sel=0;render();setTimeout(()=>palIn.focus(),10)}
-function closePal(){pal.classList.remove('on')}
-document.getElementById('openPal').onclick=openPal;
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('on')?closePal():openPal()}if(e.key==='Escape')closePal()});
-palIn.addEventListener('input',()=>{sel=0;render()});
-palIn.addEventListener('keydown',e=>{const f=render();if(e.key==='ArrowDown'){sel=(sel+1)%f.length;render()}else if(e.key==='ArrowUp'){sel=(sel-1+f.length)%f.length;render()}
-  else if(e.key==='Enter'&&f[sel]){palList.querySelectorAll('a')[sel].click();closePal()}});
-pal.addEventListener('click',e=>{if(e.target===pal||e.target.closest('a'))closePal()});
+const pol=document.querySelector('.pol');pol.addEventListener('click',()=>pol.classList.toggle('on'));
+const kid=document.getElementById('kid'),bub=document.getElementById('bubble');
+const says=['Hi! I build portals','Open to work!','Scroll for my quests','React is my jam','Hire me? :)'];let si=0;
+kid.addEventListener('click',()=>{kid.classList.remove('jump');void kid.offsetWidth;kid.classList.add('jump');bub.textContent=says[si++%says.length]});
 
+const countUp=el=>{const n=parseFloat(el.dataset.n),s=el.dataset.s||'',dec=String(n).includes('.')?1:0;if(reduce)return;let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/900);el.textContent=(n*k).toFixed(dec)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
-/* skills effects */
-document.querySelectorAll('.sk-cat').forEach(cat=>{
-  cat.querySelectorAll('.sk').forEach((t,i)=>t.style.setProperty('--i',i));
-  cat.addEventListener('mousemove',e=>{const r=cat.getBoundingClientRect();cat.style.setProperty('--mx',(e.clientX-r.left)+'px');cat.style.setProperty('--my',(e.clientY-r.top)+'px')});
-});
-document.querySelectorAll('.sk').forEach(t=>{
-  t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    t.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateY(-3px)`});
-  t.addEventListener('mouseleave',()=>{t.style.transform=''});
-});
+const work=[
+  {m:'IIM',c:'#2B59C3',who:'IIM Udaipur',kind:'Application portal + MBA sites',stamp:'Live',t:'Applicant portal for the One-Year and Two-Year MBA',d:'I built the portal applicants use to apply, plus the responsive program websites.',pts:['Multi-step application forms and the applicant dashboard','Validation, loading and error states, REST API submission','Responsive MBA program websites in React'],tags:['React','JavaScript','REST APIs','Figma'],mock:'form'},
+  {m:'FU',c:'#D6334D',who:'FLAME University',kind:'Student + admin portal',stamp:'Owned end to end',t:'One portal, two very different users',d:'I owned the frontend from Figma designs and client requirements all the way to go-live.',pts:['UI that changes by role after login','Dashboards, calendar, and service and support','Apex API data, fully mobile responsive'],tags:['Salesforce LWC','Apex','Figma'],mock:'dash'},
+  {m:'MAHE',c:'#D9620F',who:'Manipal (MAHE)',kind:'Admissions portal',stamp:'10+ campuses',t:'Admissions UI used across Manipal campuses',d:'The application portal UI, plus standalone HTML forms for the MAHE websites.',pts:['Live across 10+ campuses','Supported UAT and late-night go-live calls'],tags:['Salesforce LWC','LDS','Accessibility'],mock:'form'},
+  {m:'KJS',c:'#7B4FD6',who:'KJ Somaiya',kind:'Forms + mini dashboards',stamp:'Live',t:'Application forms and small dashboards',d:'Accessible, validated application forms and mini dashboards for the institute.',pts:['Accessible, validated inputs','Mini dashboards inside the portal'],tags:['Salesforce LWC','Apex'],mock:'dash'},
+  {m:'R',c:'#127F69',who:'Realm',kind:'Real estate app',stamp:'App Store + Play Store',t:'One codebase for web, iOS and Android',d:'A real estate portfolio app with an admin dashboard and REST API integration.',pts:['One React + Ionic codebase','Live on the App Store and the Play Store','Fixed UAT issues on all three platforms before go-live'],tags:['React','Ionic','TypeScript','Zustand'],mock:'app'},
+  {m:'BAM',c:'#B4430E',who:'BAM',kind:'Cinema networking platform',stamp:'Built at T2C',t:'An Instagram-style video feed for film people',d:'A networking platform for actors, directors and crew, built on a shared component library.',pts:['Video feed with HTML5 video and Video.js','Jest and React Testing Library tests for inputs and validation'],tags:['React','TypeScript','Material UI','Video.js'],mock:'app'},
+];
+const rots=['-1.2deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg'];
+document.getElementById('board').innerHTML=work.map((w,k)=>`<article class="ql reveal" style="--c:${w.c}"><div class="qlh"><span class="qn">${String(k+1).padStart(2,'0')}</span><h3>${w.who}</h3><span class="qs">${w.stamp}</span><small>${w.kind}</small></div>
+  <div class="qlb"><p class="qlt">${w.t}</p><p>${w.d}</p><ul class="checks">${w.pts.map(p=>`<li>${p}</li>`).join('')}</ul><p class="qtags">${w.tags.join(' · ')}</p></div></article>`).join('');
+document.getElementById('boardm').innerHTML=work.map((w,k)=>`<article class="qc reveal" style="--r:${rots[k]}"><i class="pin" aria-hidden="true"></i><div class="qh" style="background:${w.c}"><div class="qt"><h3>${w.who}</h3><span class="stamp">${w.stamp}</span></div><small>${w.t}</small></div>
+  <div class="bd2"><p>${w.d}</p><ul class="checks">${w.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="tags">${w.tags.map(tag).join('')}</div></div></article>`).join('');
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+const projects=[
+  {t:'Plano',kind:'AI agent',c:'#3A86FF',live:true,d:'An AI agent that plans and updates your tasks from plain language, using function calling across 7 tools.',note:['Hardest part','Handling LLM failures with retries and a fallback model, so the agent never just stops.'],tags:['React','TypeScript','FastAPI','Gemini API'],links:[['Try it live','https://plano-app.onrender.com']]},
+  {t:'HireLens',kind:'Gen AI',c:'#F2547D',live:true,d:'A generative AI tool for job seekers.',note:['Stack','React frontend with a Python Gen AI backend.'],tags:['React','Python','Gen AI'],links:[['Try it live','https://bhavadharanithangaraj.github.io/hirelens/']]},
+  {t:'TaskFlow',kind:'Node.js API',c:'#2F9E6B',d:'A secure task API with JWT auth, bcrypt and parameterized SQL.',note:['What I learned','Writing 14 integration tests that run in CI on every push.'],tags:['Node.js','PostgreSQL','Jest','Docker'],links:[['View code','https://github.com/bhavadharanithangaraj/taskflow-api']]},
+  {t:'StoreOps',kind:'.NET + React',c:'#7B4FD6',d:'A store operations app with an ASP.NET Core API and a React dashboard.',note:['Stack','ASP.NET Core Web API, SQL Server and a React dashboard.'],tags:['ASP.NET Core','React','SQL Server'],links:[['View code','https://github.com/bhavadharanithangaraj/storeops']]},
+  {t:'TeamDesk',kind:'Full stack',c:'#D9620F',d:'An employee directory with search and filters.',note:['Stack','React frontend with a FastAPI backend on SQL Server.'],tags:['React','FastAPI','SQL Server'],links:[['View code','https://github.com/bhavadharanithangaraj/teamdesk']]},
+];
+const sel=document.getElementById('cards');
+sel.innerHTML=`<div class="lv" role="tablist" aria-label="Projects">${projects.map((p,k)=>`<button role="tab" id="pt${k}" aria-selected="${k===0}" aria-controls="pp" style="--c:${p.c}"><b>${p.t}</b><small>${p.kind}</small></button>`).join('')}</div><div class="pp" id="pp" role="tabpanel"></div>`;
+const pp=document.getElementById('pp');
+function showP(k){const p=projects[k];sel.querySelectorAll('[role=tab]').forEach((t,j)=>{t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});pp.setAttribute('aria-labelledby','pt'+k);pp.style.setProperty('--c',p.c);
+  pp.innerHTML=`<div class="win"><div class="bar"><i></i><i></i><i></i><span>${p.t.toLowerCase()}${p.live?' · live':''}</span></div><div class="scr"><span>${p.t}</span><em>${p.kind}</em></div></div>
+  <div class="ptx"><h3>${p.t} ${p.live?'<span class="lvb"><i></i>Live</span>':''}</h3><p>${p.d}</p><div class="note"><b>${p.note[0]}</b>${p.note[1]}</div><p class="qtags">${p.tags.join(' · ')}</p>
+  <div class="facts">${p.links.map(([a,h])=>`<a class="go" href="${h}" target="_blank" rel="noopener">${a}</a>`).join('')}</div></div>`;
+  if(!reduce){pp.classList.remove('sw');void pp.offsetWidth;pp.classList.add('sw')}}
+sel.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)showP(+t.id.slice(2))});
+sel.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t)return;const n=projects.length;let k=+t.id.slice(2);if(e.key==='ArrowRight'||e.key==='ArrowDown')k=(k+1)%n;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')k=(k-1+n)%n;else return;e.preventDefault();showP(k);document.getElementById('pt'+k).focus()});
+showP(0);
+
+const ic={fe:'<path d="M4 6h22v16H4z M4 10h22" fill="none" stroke="#1F2D3D" stroke-width="2.5"/>',be:'<path d="M6 6h18v6H6z M6 15h18v6H6z" fill="none" stroke="#1F2D3D" stroke-width="2.5"/><circle cx="10" cy="9" r="1.5" fill="#1F2D3D"/><circle cx="10" cy="18" r="1.5" fill="#1F2D3D"/>',db:'<ellipse cx="15" cy="8" rx="9" ry="3.5" fill="none" stroke="#1F2D3D" stroke-width="2.5"/><path d="M6 8v14c0 2 4 3.5 9 3.5s9-1.5 9-3.5V8" fill="none" stroke="#1F2D3D" stroke-width="2.5"/>',qa:'<path d="M8 15l5 5 10-11" fill="none" stroke="#1F2D3D" stroke-width="3"/>',sf:'<path d="M9 21a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1-1 9z" fill="none" stroke="#1F2D3D" stroke-width="2.5"/>',ds:'<path d="M15 4l3 7 7 1-5 5 1.5 7L15 20.5 8.5 24 10 17 5 12l7-1z" fill="none" stroke="#1F2D3D" stroke-width="2.5"/>'};
+const packs=[
+ ['Frontend','UI, state and styling','#2B59C3','fe',[['React','work'],['TypeScript','work'],['JavaScript (ES6+)','work'],['HTML5','work'],['CSS3','work'],['Redux Toolkit','work'],['Zustand','work'],['React Query','work'],['Tailwind CSS','work'],['Material UI','work'],['Ionic','work'],['Angular','proj']]],
+ ['Backend & APIs','Servers, auth and services','#127F69','be',[['REST APIs','work'],['Node.js','proj'],['Python','proj'],['FastAPI','proj'],['ASP.NET Core','proj'],['JWT auth','proj'],['Express','learn'],['Java + Spring Boot','learn']]],
+ ['Databases','Storing and querying data','#D9620F','db',[['PostgreSQL','proj'],['SQL Server','proj'],['Firebase','proj']]],
+ ['Salesforce','CRM portals at T2C','#00A1E0','sf',[['Lightning Web Components','work'],['Apex','work'],['Lightning Data Service','work'],['Visualforce','work']]],
+ ['Testing & DevOps','Quality and shipping','#7B4FD6','qa',[['Jest','work'],['React Testing Library','work'],['Git','work'],['Docker','proj'],['GitHub Actions','proj'],['Supertest','proj']]],
+ ['Design & Craft','How it looks and feels','#D6334D','ds',[['Figma','work'],['Responsive design','work'],['Accessibility','work'],['Performance','work'],['System design','learn'],['DSA in JavaScript','learn']]],
+];
+document.getElementById('inv').innerHTML=packs.map(([t,sub,c,i,items])=>`<div class="srow reveal" style="--c:${c}"><div class="sl"><svg viewBox="0 0 30 30" aria-hidden="true">${ic[i]}</svg><div><h3>${t}</h3><small>${sub}</small></div></div><div class="sr">${items.map(([n,g])=>`<span class="sk ${g}">${n}</span>`).join('')}</div></div>`).join('');
+
+const steps=[['start','Start'],['work','Work'],['projects','Projects'],['skills','Skills'],['contact','Contact']];
+const trail=document.getElementById('trail');
+trail.innerHTML='<i class="fill"></i>'+steps.map(([id,l],k)=>`<a href="#${id}" style="left:${k*25}%" aria-label="${l}"><span>${l}</span></a>`).join('')+'<svg class="me" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="6" height="2" fill="#1F2D3D"/><rect x="2" y="1" width="8" height="4" fill="#1F2D3D"/><rect x="3" y="3" width="6" height="4" fill="#F1C39B"/><rect x="3" y="7" width="6" height="4" fill="#F2547D"/><rect x="4" y="11" width="1" height="3" fill="#1F2D3D"/><rect x="7" y="11" width="1" height="3" fill="#1F2D3D"/></svg>';
+let cur=-1;
+function setStep(k){if(k===cur)return;cur=k;trail.querySelector('.fill').style.width=k*25+'%';trail.querySelector('.me').style.left=k*25+'%';
+  [...trail.querySelectorAll('a')].forEach((a,j)=>{a.classList.toggle('on',j<=k);a.toggleAttribute('aria-current',j===k)});
+  trail.classList.remove('walk');void trail.offsetWidth;trail.classList.add('walk')}
+const secs=steps.map(([id])=>document.getElementById(id));
+const hdr=document.querySelector('body>header');
+function onScroll(){hdr.classList.toggle('show',scrollY>innerHeight*0.6);let k=0;const y=innerHeight*0.45;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<y)k=j});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=steps.length-1;setStep(k)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  if(e.target.id==='badges')e.target.querySelectorAll('[data-n]').forEach(countUp);io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.reveal,#badges,.contact').forEach(el=>io.observe(el));
+}
 </script>
 </body>
 </html>
